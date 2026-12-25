@@ -257,7 +257,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .deco img{width:100%}
 .credits{font-size:13px;line-height:1.75;text-align:left;color:#f0e3ca;margin-top:28px}
 .credits p{margin:0 0 7px}
-.credits button{color:inherit;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
 .cloud{position:absolute;background:var(--paper);border-radius:60px;opacity:.9;animation:iwx 9s ease-in-out infinite alternate}
 @keyframes iwx{to{transform:translateX(40px)}}
 .tcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:64px 26px;max-width:760px;margin:64px auto 0}
@@ -282,7 +281,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 #video,#camBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #camBg{background:linear-gradient(#a9d5de 0 38%,#7db86a 38% 58%,#3f8a42 58%)}
 #floats{position:absolute;inset:0;pointer-events:none}
-.float{position:absolute;left:0;top:0;width:168px;height:168px;margin:-84px;opacity:0;transition:opacity .9s;pointer-events:none}
+.float{position:absolute;left:0;top:0;width:190px;height:190px;margin:-95px;opacity:0;transition:opacity .9s;pointer-events:none}
 .float.on{opacity:1;pointer-events:auto}
 .float .fr{width:100%;height:100%;padding:13px;background:var(--fc,var(--ye));border-radius:58% 42% 55% 45%/52% 58% 42% 48%;animation:morph 6s ease-in-out infinite alternate,bob 4s ease-in-out infinite}
 .float .fr div{width:100%;height:100%;padding:8px;background:var(--cream);border-radius:inherit}
@@ -302,7 +301,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 #cbee{position:absolute;left:0;top:0;width:74px;height:74px}
 #cbee img{width:100%;height:100%;object-fit:contain}#cbee img+img{position:absolute;inset:0}
 #cbee img:nth-child(1){animation:flap .16s steps(1) infinite}#cbee img:nth-child(2){animation:flap .16s steps(1) -.08s infinite}
-#caught .btn{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(98px + var(--sb));white-space:nowrap;color:var(--ink)}
 body.incam .page{z-index:27}body.incam .shade{z-index:28}body.incam .sheet,body.incam #koyomi{z-index:29}body.incam #story{z-index:30}
 @keyframes morph{to{border-radius:44% 56% 42% 58%/58% 44% 56% 42%}}
 @keyframes bob{50%{transform:translateY(-14px) rotate(3deg)}}
@@ -334,7 +332,6 @@ body.incam .page{z-index:27}body.incam .shade{z-index:28}body.incam .sheet,body.
 .dirs button{background:var(--cream);border-radius:999px;padding:8px 14px}
 #toast{position:fixed;left:50%;bottom:calc(150px + var(--sb));transform:translateX(-50%);z-index:60;background:var(--paper);border-radius:20px;padding:10px 18px;font-size:13px;max-width:84vw;text-align:center;box-shadow:0 3px 0 rgba(20,40,15,.3);display:none}
 @media (min-width:760px){.who{width:138px}.who .av{height:190px}.bub{font-size:17px}.bub b{font-size:21px}.band{padding:48px 24px 96px}.dock button{font-size:14px;flex-basis:160px}}
-.still *,.still *:before,.still *:after{animation:none!important}.still .pp{transition:none}
 .stop *{animation-play-state:paused!important}
 </style>
 </head>
@@ -389,13 +386,13 @@ body.incam .page{z-index:27}body.incam .shade{z-index:28}body.incam .sheet,body.
 
 <section id="cam" class="hidden">
   <div id="camBg"></div><video id="video" playsinline muted autoplay></video>
-  <div id="campin" class="hole"></div><button id="cbee"  aria-label="ハチ"><img data-art="bee1" alt=""><img data-art="bee2" alt=""></button><div id="floats"></div><div id="caught"><div class="bx"><img alt=""></div><button class="btn k" id="cMore">これまでを見る</button><p></p></div>
+  <div id="campin" class="hole"></div><button id="cbee"  aria-label="ハチ"><img data-art="bee1" alt=""><img data-art="bee2" alt=""></button><div id="floats"></div><div id="caught"><div class="bx"><img alt=""></div><p></p></div>
   <div class="camhud"><button id="camBack">← 地図</button><button id="camFix">立ち位置を直す</button></div>
   <svg id="compass" viewBox="-30 -30 60 60" aria-hidden="true"><circle r="28" fill="#fffaf0"/><g id="needle"><path d="M0-22 L7 0 L-7 0Z" fill="#d3573a"/><path d="M0 22 L7 0 L-7 0Z" fill="#b9b2a4"/><text y="-9" text-anchor="middle" font-size="9" fill="#fff">北</text></g></svg>
   <div class="status"><div class="msg" id="camMsg">準備しています…</div><div id="camRow"></div></div>
 </section>
 <div class="modal" id="permModal"><div class="box"><h3>庭で見る、の前に</h3>
-  <p>スマホを向けた先に、そのあたりの昔の写真や、庭のいろいろなものが浮かびます。気になるものを押してみてください。次の3つの許可を順にたずねます。</p>
+  <p>スマホを向けた先に、そのあたりの昔の写真が浮かびます。押すと広がって、もう一度押すとはじけます。歩いていると、ほかのものも見つかるかもしれません。次の3つの許可を順にたずねます。</p>
   <ol><li>カメラ（映像はこのスマホの中だけで使います）</li><li>位置情報（いまどこにいるか）</li><li>動きと方向（どちらを向いているか）</li></ol>
   <div class="acts"><button class="btn" id="permNo">やめる</button><button class="btn k" id="permYes">はじめる</button></div></div></div>
 <div class="modal" id="pickModal"><div class="box"><h3 id="pickTitle"></h3><p id="pickText"></p>
@@ -431,10 +428,7 @@ const $ = id => document.getElementById(id), qa = (s, r) => [...(r || document).
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const br = s => esc(s).replace(/\n/g, '<br>');
 const wait = ms => new Promise(r => setTimeout(r, ms)), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), pick = a => a[Math.floor(Math.random() * a.length)];
-/* 動きを止めるかどうか：ページの「動きを止める」で選んだほうを使う。選んでいなければ、スマホの「視差効果を減らす」のときだけ止める
-   （パソコンは、気づかないうちにアニメーション効果がオフになっていることが多いので、止めない。地図のゆれだけは止める） */
-const osCalm = matchMedia('(prefers-reduced-motion: reduce)').matches; let still = null; try { still = localStorage.getItem('around-still'); } catch (e) { }
-const reduced = still !== null ? still === '1' : osCalm && matchMedia('(pointer: coarse)').matches; document.documentElement.classList.toggle('still', reduced);
+const reduced = false;   // 動きは、いつでも付ける（端末の「動きを減らす」設定でも止めない。中村さんの決定 12/25）
 const ART = window.ART || {}; qa('[data-art]').forEach(i => i.src = ART[i.dataset.art] || '');
 let D = SPARE;
 function toast(t, ms) { const e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = 'none', ms || 6000); }
@@ -525,7 +519,7 @@ function frame(t) {
   cam.s = clamp(cam.s, sAll * .92, 3); const far = cam.s < sAll * 1.25;
   if (!fly) { cam.x = clamp(cam.x, far ? 560 : 30, far ? 680 : 1210); cam.y = clamp(cam.y, far ? 400 : 20, far ? 560 : 930); }
   calm += ((touching || fly ? 0 : 1) - calm) * .04;
-  const sw = reduced || osCalm ? 0 : calm, X = VW / 2 + Math.sin(t / 2300) * 5 * sw, Y = VH / 2 + Math.cos(t / 3100) * 4 * sw, S = cam.s;
+  const sw = calm, X = VW / 2 + Math.sin(t / 2300) * 5 * sw, Y = VH / 2 + Math.cos(t / 3100) * 4 * sw, S = cam.s;
   $('world').style.transform = `translate3d(${(X - cam.x * S).toFixed(2)}px,${(Y - cam.y * S).toFixed(2)}px,0) scale(${S.toFixed(4)})`;
   const k = clamp(.5 + .5 * (S - sAll) / (sNear - sAll), .48, 1.25); const ik = Math.round(10 / Math.min(1, k)) / 10; if (ik !== wasIk) { wasIk = ik; $('pins').style.setProperty('--ik', ik); } if (far !== wasFar) { wasFar = far; $('pins').classList.toggle('far', far); }
   if (bee) flyBee(t);
@@ -632,7 +626,7 @@ function sayOn(el, name, cls, text) { const t = text || lineOf(name) || lineOf('
 let lastSay = null, dockTurn = 0;
 function chatter() {
   setTimeout(chatter, 2300 + Math.random() * 1700); if (document.hidden) return;
-  if (!$('cam').classList.contains('hidden')) { if (catching || $('story').classList.contains('open')) return; const f = PL.filter(p => p.fl && p.fl.classList.contains('on')).concat(SAY.filter(s => s.e && !s.bye && T0of() - s.until < -4000)).filter(o => o !== lastSay && (o.fl ? o.fx : o.px) > 70 && (o.fl ? o.fx : o.px) < VW - 70); if (f.length) { const o = lastSay = pick(f); o.fl ? sayOn(o.fl, o.name) : sayOn(o.e, 0, '', o.name); } return; }
+  if (!$('cam').classList.contains('hidden')) { if (Math.random() < .5 || catching || $('story').classList.contains('open')) return; const f = PL.filter(p => p.fl && p.fl.classList.contains('on')).concat(SAY.filter(s => s.e && !s.bye && T0of() - s.until < -4000)).filter(o => o !== lastSay && (o.fl ? o.fx : o.px) > 70 && (o.fl ? o.fx : o.px) < VW - 70); if (f.length) { const o = lastSay = pick(f); o.fl ? sayOn(o.fl, o.name) : sayOn(o.e, 0, '', o.name); } return; }
   if (!live || !entered || touching || fly) return;
   const seen = overlay.filter(o => o.name && o !== lastSay && o.vis && o.sx > 84 && o.sx < VW - 84 && o.sy > 210 && o.sy < VH - 84);
   if (seen.length && ++dockTurn % 3) { const o = lastSay = pick(seen); sayOn(o.e, o.name, o.e.id === 'sign' ? '136px' : o.e.id === 'bee' ? '66px' : ''); if (o.p) hop(o); }
@@ -812,8 +806,7 @@ function buildPages() {
   const L = [['#9fcf70', '高い木', deco('tree', 'left:-14px;top:-108px', 120) + deco('tree', 'right:6%;top:-126px', 138) + deco('tree', 'left:32%;top:-84px', 92)], ['#6cb050', '低い木', deco('rosemary', 'right:18px;top:-74px', 76) + deco('biwa', 'left:22px;top:-70px', 78)], ['#3f8a42', '草と花', deco('mukuge', 'left:10%;top:-78px', 82) + deco('grass', 'right:16%;top:-46px', 56) + deco('flower', 'right:5%;top:-60px', 62)], ['#8a5a34', '土', deco('f5', 'right:8%;top:-58px', 78) + deco('dango', 'left:12%;top:-46px', 62)], ['#4f301b', '根ときのこ', deco('kinoko', 'left:8%;top:-66px', 78) + deco('kinoko', 'left:27%;top:-44px', 50) + deco('seed', 'right:12%;top:-30px', 48)]];
   const rows = T('aroundとは'), per = Math.max(1, Math.ceil(rows.length / 5));
   $('aboutBody').innerHTML = `<div class="band" style="background:var(--sky);padding-top:calc(96px + var(--st));padding-bottom:170px"><i class="cloud" style="left:-24px;top:236px;width:110px;height:34px"></i><i class="cloud" style="right:4%;top:44px;width:120px;height:36px;animation-delay:-4s"></i><div class="c"><h1>aroundとは</h1><p class="ld">森の上から土の中まで、<br>下へもぐりながら見てください。</p></div></div>`
-    + L.map((l, i) => { const rs = rows.slice(i * per, i === 4 ? undefined : (i + 1) * per); return rs.length || i < 5 ? `<div class="band" style="background:${l[0]};--nm:${i > 2 ? '#fbefd6' : '#2c3a24'}">${wave(l[0], i)}${l[2]}<div class="c"><span class="lay">${l[1]}</span>${rs.map(t => talk(t)).join('')}${i === 4 ? `<div class="acts"><button class="btn k" data-go="twelve">12のことを見る</button></div><div class="credits">${(D.credits || []).map(c => `<p>${esc(/^気象/.test(c.k) ? c.v : c.k.replace(/^[A-Z]\d+\s*/, '') + '：' + c.v)}</p>`).join('')}<p>季節（七十二候）と日の出・日の入りは計算による目安です。</p><button id="stillBtn">${reduced ? '動きをつける' : '動きを止める'}</button></div>` : ''}</div></div>` : ''; }).join('');
-  $('stillBtn').onclick = () => { try { localStorage.setItem('around-still', reduced ? '0' : '1'); } catch (e) { } location.reload(); };
+    + L.map((l, i) => { const rs = rows.slice(i * per, i === 4 ? undefined : (i + 1) * per); return rs.length || i < 5 ? `<div class="band" style="background:${l[0]};--nm:${i > 2 ? '#fbefd6' : '#2c3a24'}">${wave(l[0], i)}${l[2]}<div class="c"><span class="lay">${l[1]}</span>${rs.map(t => talk(t)).join('')}${i === 4 ? `<div class="acts"><button class="btn k" data-go="twelve">12のことを見る</button></div><div class="credits">${(D.credits || []).map(c => `<p>${esc(/^気象/.test(c.k) ? c.v : c.k.replace(/^[A-Z]\d+\s*/, '') + '：' + c.v)}</p>`).join('')}<p>季節（七十二候）と日の出・日の入りは計算による目安です。</p></div>` : ''}</div></div>` : ''; }).join('');
   // とりくみ
   const icon = h => /spoon|料理/i.test(h) ? 'bowl' : /coffee|コーヒー/i.test(h) ? 'cup' : /open/i.test(h) ? 'open' : /party|pleasure/i.test(h) ? 'party' : 'sprout';
   $('toriBody').innerHTML = `<div class="band" style="background:#f3dc9a;padding-top:calc(88px + var(--st));padding-bottom:128px"><div class="c"><h1>とりくみ</h1></div>${deco('nishi4', 'left:5%;bottom:-6px', 104)}${deco('donguri2', 'right:9%;bottom:4px', 84)}</div><div class="band" style="background:#5a9c45;padding-bottom:110px">${wave('#5a9c45', 0)}<div class="c" style="max-width:760px"><div class="tcards">${T('とりくみ').map(t => `<div class="tc pp"><img src="${ART[icon(t.head)]}" alt=""><b>${esc(t.head)}</b>${br(t.body)}</div>`).join('')}</div></div></div>`;
@@ -862,13 +855,15 @@ function onPos(p) {
 let home = false; const askPick = far => { if (manual || (posM && far !== true)) return; home = true; posM = gridToM(560 - OFF_X, 640 - OFF_Y); };   // 庭にいないとき・位置がわからないときは、庭のまんなかに立ったつもりで見せる
 const setMsg = t => { if ($('camMsg').textContent !== t) $('camMsg').textContent = t; };
 (function () { const c = $('cam'); let x0 = null, h0 = 0; c.addEventListener('pointerdown', e => { if (!e.target.closest('button')) { x0 = e.clientX; h0 = heading || 0; } }); c.addEventListener('pointermove', e => { if (x0 !== null && !hasCompass) heading = (h0 - (e.clientX - x0) * .25 + 360) % 360; }); c.addEventListener('pointerup', () => x0 = null); })();
-/* 12のこと・aroundとは・とりくみ・庭のこよみ・土の中は、向いているあたりのどこかに、ときどきふわっと浮かんで、しばらくすると消える。
-   順番も場所も毎回ちがう。ひととおり出るまでは同じものは出ないので、眺めていれば全部に会える */
+/* 庭で見るの主役は写真。12のこと・aroundとは・とりくみ・庭のこよみ・土の中は、歩いたり見回したりしていると、たまに1つだけ見つかる。
+   立ち止まって同じ方を向いている間は出ない。出やすさは FOUND で変えられる（walk：何m歩くと1点、turn：何度まわると1点、need：何点で1つ出るか、gap：次が出るまで最低何秒あけるか） */
+const FOUND = { walk: 4, turn: 180, need: 1.5, gap: 15 };
+let score = 0, ancP = null, ancH = null;
 let SAY = [], deck = [], nextUp = 0;
 const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function buildSay() {
   const W = [{ name: 'aroundとは', art: person('西山さん', 1), bg: '#8fb84c', c: 'who2', act: () => openPage('about') }, { name: '庭のこよみ', art: ART.board, bg: '#e2b36b', act: s => openKoyomi(s.e) }, { name: 'とりくみ', art: person('村瀬さん', 1), bg: '#76b4c8', c: 'who2', act: () => openPage('tori') }, { name: '土の中', art: ART.kinoko, bg: '#a8703f', act: camDig }].map(s => ({ ...s, big: 1 }));
-  SAY = W.concat(COLS.map((c, n) => ({ name: storyOf(n).name, art: ART[n === 7 ? 'bee1' : 'f' + n], bg: c, act: (s, ev) => openStory(n, ev) }))).map(s => ({ ...s, e: null })); deck = []; nextUp = performance.now() + 500;
+  SAY = W.concat(COLS.map((c, n) => ({ name: storyOf(n).name, art: ART[n === 7 ? 'bee1' : 'f' + n], bg: c, act: (s, ev) => openStory(n, ev) }))).map(s => ({ ...s, e: null })); deck = []; score = 0; ancP = null; nextUp = performance.now() + 8000;
 }
 function deal() {   // 3つに1つは、12のこと以外が混ざるように配る
   if (!deck.length) { const a = mix(SAY.filter(s => s.big)), b = mix(SAY.filter(s => !s.big)); while (a.length || b.length) { const g = mix([a.shift(), b.shift(), b.shift(), b.shift()].filter(Boolean)); deck.push(...g); } }
@@ -878,9 +873,11 @@ const camX = d => VW / 2 + d / CAM.fov * VW * .56, camRange = () => [Math.min(17
 const shownNow = () => SAY.filter(s => s.e && !s.bye).map(s => [s.px, s.y]).concat(PL.filter(p => p.fl && p.fl.classList.contains('on')).map(p => [p.fx, p.fy]));
 function freeY(x, far) { const [a, b] = camRange(), all = shownNow(); let best = null, bd = -1; for (let i = 0; i < 12; i++) { const y = a + Math.random() * (b - a), d = Math.min(999, ...all.map(q => Math.hypot(q[0] - x, q[1] - y))); if (d > far) return y; if (d > bd) { bd = d; best = y; } } return bd > far * .8 ? best : null; }
 function floatUp(t) {
-  if (t < nextUp) return; nextUp = t + 900 + Math.random() * 1500; if (shownNow().length >= (VW > 700 ? 7 : 4)) return;
-  const d = (Math.random() * 2 - 1) * CAM.fov * .72, y = freeY(camX(d), 150); if (y === null) return; const s = deal(); if (!s) return;
-  s.dir = (headSm + d + 360) % 360; s.y = y; s.px = camX(d); s.k = .8 + Math.random() * .35; s.ph = Math.random() * 6; s.until = t + 9000 + Math.random() * 6000; s.bye = 0;
+  if (!ancP) { ancP = { ...posM }; ancH = headSm; }
+  const mv = Math.hypot(posM.x - ancP.x, posM.y - ancP.y), tn = angDiff(headSm, ancH); if (mv > 2) { score += Math.min(mv, 8) / FOUND.walk; ancP = { ...posM }; } if (Math.abs(tn) > 30) { score += 30 / FOUND.turn; ancH = headSm; floatUp.side = Math.sign(tn); }
+  if (t < nextUp || score < FOUND.need || SAY.some(s => s.e)) return;
+  const d = (floatUp.side || (Math.random() < .5 ? -1 : 1)) * CAM.fov * (.35 + Math.random() * .3), y = freeY(camX(d), 150); if (y === null) return; score = 0; nextUp = t + FOUND.gap * 1000 * (1 + Math.random() * .6); const s = deal(); if (!s) return;
+  s.dir = (headSm + d + 360) % 360; s.y = y; s.px = camX(d); s.k = .8 + Math.random() * .35; s.ph = Math.random() * 6; s.until = t + 11000 + Math.random() * 4000; s.bye = 0;
   const e = s.e = document.createElement('button'); e.className = 'say ' + (s.c || ''); e.setAttribute('aria-label', s.name); e.innerHTML = `<div class="pf"><div class="fr" style="background:${s.bg};animation-delay:${-s.ph}s"><div><img src="${s.art}" alt=""></div></div></div>`; e.onclick = ev => { s.act(s, ev); s.until = 0; }; $('floats').appendChild(e); void e.offsetWidth; e.classList.add('on');
 }
 function camDig() { const h = $('campin'); h.innerHTML = holeHTML(); h.classList.remove('bye'); clearTimeout(camDig.t); const bye = () => { h.classList.add('bye'); setTimeout(() => h.innerHTML = '', 330); }; qa('button', h).forEach(b => b.onclick = e => { openStory(+b.dataset.k, e); h.innerHTML = ''; }); h.firstChild.onclick = e => { if (!e.target.closest('button')) bye(); }; camDig.t = setTimeout(bye, 11000); }
@@ -888,33 +885,42 @@ const angDiff = (a, b) => ((a - b + 540) % 360) - 180;
 function camTick() {
   camLoop = requestAnimationFrame(camTick);
   if (heading !== null) { headSm = headSm === null ? heading : (headSm + angDiff(heading, headSm) * .12 + 360) % 360; $('needle').setAttribute('transform', `rotate(${-headSm})`); }
-  if (headSm === null) return; const now = Date.now(), T0 = performance.now(), cb = $('cbee'), bz = T0 % 26000, bn = Math.floor(T0 / 26000); cb.style.visibility = bz < 13000 ? '' : 'hidden'; cb.style.transform = `translate(${(bz / 13000 * (VW + 160) - 90).toFixed(1)}px,${(VH * (.25 + (bn * 37 % 50) / 100) + Math.sin(T0 / 600) * 26).toFixed(1)}px) scaleX(-1)`;
+  if (headSm === null) return; const now = Date.now(), T0 = performance.now(), cb = $('cbee'), bz = T0 % 90000 - 40000, bn = Math.floor(T0 / 90000); cb.style.visibility = bz > 0 && bz < 13000 ? '' : 'hidden'; cb.style.transform = `translate(${(bz / 13000 * (VW + 160) - 90).toFixed(1)}px,${(VH * (.25 + (bn * 37 % 50) / 100) + Math.sin(T0 / 600) * 26).toFixed(1)}px) scaleX(-1)`;
   if (posM) PL.forEach((p, i) => {
     const L = listOf(p); if (!L.length) return; const dx = p.m.x - posM.x, dy = p.m.y - posM.y, dist = Math.hypot(dx, dy), d = angDiff((Math.atan2(dx, dy) / rad + 360) % 360, headSm), on = Math.abs(d) < CAM.fov && dist < CAM.maxDist && now > (p.gone || 0);
-    if (!p.fl) { if (!on) return; const x = L[p.turn % L.length], e = p.fl = document.createElement('button'); e.className = 'float'; e.style.setProperty('--fc', FC[i % 5]); e.innerHTML = `<div class="fr" style="animation-delay:${-i}s,${-i * 1.3}s"><div><img src="${THUMB[x.id] || ''}" alt=""></div></div><img class="lfi" src="${artFor(p)}" alt=""><em>${x.date ? x.date.slice(0, 4) + '年' + +x.date.slice(5, 7) + '月' : p.name}</em>`; big(x.id, true).then(s => e.querySelector('.fr img').src = s).catch(() => { }); e.onclick = () => grab(p, x, e); $('floats').appendChild(e); p.fx = null; p.fy = freeY(clamp(camX(d), 0, VW), 150) ?? camRange()[0] + Math.random() * (camRange()[1] - camRange()[0]) * .8; p.until = now + 11000 + Math.random() * 7000; }
-    if (now > p.until && on && !catching) { p.gone = now + 3500 + Math.random() * 5000; p.turn++; const old = p.fl; p.fl = null; old.classList.remove('on'); setTimeout(() => old.remove(), 950); return; }
+    if (!p.fl) { if (!on) return; const x = L[p.turn % L.length], e = p.fl = document.createElement('button'); e.className = 'float'; e.style.setProperty('--fc', FC[i % 5]); e.innerHTML = `<div class="fr" style="animation-delay:${-i}s,${-i * 1.3}s"><div><img src="${THUMB[x.id] || ''}" alt=""></div></div><img class="lfi" src="${artFor(p)}" alt=""><em>${x.date ? x.date.slice(0, 4) + '年' + +x.date.slice(5, 7) + '月' : p.name}</em>`; big(x.id, true).then(s => e.querySelector('.fr img').src = s).catch(() => { }); e.onclick = () => grab(p, x, e); $('floats').appendChild(e); p.fx = null; p.fy = freeY(clamp(camX(d), 0, VW), 150) ?? camRange()[0] + Math.random() * (camRange()[1] - camRange()[0]) * .8; p.until = now + 22000 + Math.random() * 12000; }
+    if (now > p.until && on && !catching) { p.gone = now + 1500 + Math.random() * 2500; p.turn++; const old = p.fl; p.fl = null; old.classList.remove('on'); setTimeout(() => old.remove(), 950); return; }
     if (!on && Math.abs(d) > 75) { p.fl.remove(); p.fl = null; return; }
     const e = p.fl, k = clamp(1.2 - dist / CAM.maxDist * .6, .62, 1.15), tx = camX(d), ty = p.fy; p.fx = p.fx === null ? tx : p.fx + (tx - p.fx) * .16; e.style.transform = `translate(${p.fx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${k.toFixed(2)})`; e.classList.toggle('on', on);
   });
-  if (!catching) floatUp(T0);
+  if (!catching && posM) floatUp(T0);
   SAY.forEach(s => {
     if (!s.e) return; const d = angDiff(s.dir, headSm); if (!s.bye && (T0 > s.until || Math.abs(d) > 75)) { s.bye = T0; s.e.classList.remove('on'); } if (s.bye && T0 - s.bye > 1200) { s.e.remove(); s.e = null; return; }
     s.px = camX(d); const m = reduced ? 0 : 1; s.e.style.transform = `translate(${(s.px + Math.sin(T0 / 1900 + s.ph) * 16 * m).toFixed(1)}px,${(s.y + Math.sin(T0 / 1400 + s.ph * 2) * 17 * m - (s.bye ? (T0 - s.bye) / 28 : 0)).toFixed(1)}px) scale(${s.k.toFixed(2)}) rotate(${(Math.sin(T0 / 2300 + s.ph) * 5 * m).toFixed(1)}deg)`;
   });
   if (!catching) setMsg((manual ? '選んだ場所から見ています。' : home ? '庭のまんなかから見ています。' : '') + (hasCompass ? 'ゆっくりまわりを見てください' : '横になぞってください'));
 }
-/* つかまえる → 全画面 → 薄くなって消える → しばらくすると、次の写真が浮かぶ */
-let catchT = null, catchP = null;
+/* 押すと画面いっぱいに広がる → もう一度押すと、はじける（押さなければ8秒で薄くなって消える） → しばらくすると、次の写真が浮かぶ */
+let catchT = null, catchP = null, openT = 0;
 function grab(p, x, e) {
   if (catching) return; catching = true; catchP = p; const C = $('caught'), b = C.querySelector('.bx'), im = b.firstChild, a = e.getBoundingClientRect(); im.src = e.querySelector('.fr img').src; big(x.id, true).then(s => im.src = s).catch(() => { }); C.querySelector('p').textContent = `このあたり・${p.name}${x.date ? '　' + fmt(x.date) : ''}`; if (p.credit) { const c = document.createElement('small'); c.textContent = p.credit; C.querySelector('p').appendChild(c); } C.classList.add('on'); e.style.visibility = 'hidden'; C.getAnimations({ subtree: true }).forEach(q => q.cancel());
-  b.animate([{ left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px', borderRadius: '50%' }, { left: 0, top: 0, width: VW + 'px', height: VH + 'px', borderRadius: '0%' }], { duration: reduced ? 1 : 650, easing: 'cubic-bezier(.3,1.1,.4,1)', fill: 'forwards' }); catchT = setTimeout(() => endCatch(), 5000);
+  b.animate([{ left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px', borderRadius: '50%' }, { left: 0, top: 0, width: VW + 'px', height: VH + 'px', borderRadius: '0%' }], { duration: reduced ? 1 : 650, easing: 'cubic-bezier(.3,1.1,.4,1)', fill: 'forwards' }); catchT = setTimeout(() => endCatch(), 8000); openT = performance.now();
+}
+function letGo() { clearTimeout(catchT); const C = $('caught'), p = catchP; catchP = null; p.turn++; p.gone = Date.now() + 3000; if (p.fl) { p.fl.remove(); p.fl = null; } return () => { C.classList.remove('on'); catching = false; qa('.petal', C).forEach(q => q.remove()); }; }
+function petal(x, y, dx, dy, ms, big) { const q = document.createElement('i'), z = 14 + Math.random() * (big ? 30 : 14); q.className = 'petal'; q.style.cssText = `left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px;background:${pick(FC)}`; $('caught').appendChild(q); q.animate([{ opacity: 1, transform: 'scale(.4)' }, { opacity: 1, offset: .55, transform: `translate(${dx * .8}px,${dy * .8}px) rotate(200deg)` }, { opacity: 0, transform: `translate(${dx}px,${dy + 90}px) rotate(420deg) scale(.7)` }], { duration: ms, easing: 'cubic-bezier(.1,.7,.4,1)', fill: 'both' }); }
+function burst(x, y) {   // 押した所から、写真がはじける
+  if (!catchP || performance.now() - openT < 450) return; const C = $('caught'), b = C.querySelector('.bx'), t = C.querySelector('p'), fin = letGo(), o = { fill: 'forwards' };
+  b.style.transformOrigin = `${x}px ${y}px`; b.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(.96)', opacity: 1, offset: .3, easing: 'ease-out' }, { transform: 'scale(1.16)', opacity: 0 }], { duration: 380, ...o }); t.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, ...o }); C.animate([{ backgroundColor: 'rgba(14,40,22,.5)' }, { backgroundColor: 'rgba(14,40,22,0)' }], { duration: 380, ...o });
+  const ring = document.createElement('i'); ring.className = 'petal'; ring.style.cssText = `left:${x - 60}px;top:${y - 60}px;width:120px;height:120px;border-radius:50%;border:9px solid var(--cream)`; C.appendChild(ring); ring.animate([{ transform: 'scale(.2)', opacity: 1 }, { transform: 'scale(5.5)', opacity: 0 }], { duration: 620, delay: 90, easing: 'ease-out', fill: 'both' });
+  for (let i = 0; i < 34; i++) { const a = i / 34 * 6.283 + Math.random() * .3, L = Math.max(VW, VH) * (.22 + Math.random() * .42); setTimeout(() => petal(x, y, Math.cos(a) * L, Math.sin(a) * L, 1000 + Math.random() * 500, true), 90); }
+  setTimeout(fin, 1650);
 }
 function endCatch(now) {
-  if (!catching) return; clearTimeout(catchT); const C = $('caught'), p = catchP, fin = () => { C.classList.remove('on'); catching = false; qa('.petal', C).forEach(q => q.remove()); }; p.turn++; p.gone = Date.now() + 6000; if (p.fl) { p.fl.remove(); p.fl = null; } if (now || reduced) return fin();
-  for (let i = 0; i < 16; i++) { const q = document.createElement('i'); q.className = 'petal'; q.style.cssText = `left:${Math.random() * 100}%;top:${20 + Math.random() * 70}%;background:${pick(FC)}`; C.appendChild(q); q.animate([{ opacity: 0, transform: 'none' }, { opacity: 1, offset: .2 }, { opacity: 0, transform: `translate(${Math.random() * 160 - 80}px,${-160 - Math.random() * 220}px) rotate(${Math.random() * 500}deg)` }], { duration: 1700, fill: 'both' }); }
-  C.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1700, easing: 'ease-in' }).finished.then(fin); C.querySelector('.bx img').animate([{ transform: 'none', filter: 'blur(0)' }, { transform: 'scale(1.12)', filter: 'blur(14px)' }], { duration: 1700 });
+  if (!catchP) return; const C = $('caught'), fin = letGo(); if (now) return fin();
+  for (let i = 0; i < 14; i++) petal(Math.random() * VW, VH * (.3 + Math.random() * .6), Math.random() * 120 - 60, -140 - Math.random() * 200, 1700);
+  C.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1700, easing: 'ease-in' }).finished.then(fin, () => { }); C.querySelector('.bx img').animate([{ transform: 'none', filter: 'blur(0)' }, { transform: 'scale(1.12)', filter: 'blur(14px)' }], { duration: 1700 });
 }
-$('caught').onclick = () => endCatch(); $('cMore').onclick = e => { e.stopPropagation(); const p = catchP; endCatch(true); openSheet(p); }; $('cbee').onclick = e => openStory(7, e); $('permNo').onclick = $('camBack').onclick = closeCam; $('permYes').onclick = startCam; $('camFix').onclick = () => openPick();
+$('caught').onclick = e => burst(e.clientX || VW / 2, e.clientY || VH / 2); $('cbee').onclick = e => openStory(7, e); $('permNo').onclick = $('camBack').onclick = closeCam; $('permYes').onclick = startCam; $('camFix').onclick = () => openPick();
 let pickP = null, pickDir = null, pickTry = false;
 function openPick(t) {
   pickTry = !!t || !gpsRaw || home; pickP = null; $('pickModal').classList.add('on'); $('pickDot').style.display = $('pickArrow').style.display = 'none';
