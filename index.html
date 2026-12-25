@@ -289,27 +289,21 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .float .fr img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .float em{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);font-style:normal;background:var(--paper);color:var(--ink);border-radius:999px;font-size:12px;padding:3px 12px;white-space:nowrap}
 .float .lfi{position:absolute;right:-2px;top:-18px;width:54px;height:54px;object-fit:contain}
-.say{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:opacity .7s;pointer-events:none;z-index:2}
-.say.on{opacity:1}.say.on button{pointer-events:auto}
-.say button{position:absolute;left:-44px;top:-44px;width:88px;height:88px;animation:bob 4.4s ease-in-out infinite}
-.say .cir{position:absolute;inset:0;border-radius:52% 48% 46% 54%/50% 54% 46% 50%;border:5px solid var(--cream);display:flex;align-items:center;justify-content:center}
-.say .cir img{height:70%;max-width:78%;object-fit:contain}
-.say .tx2{position:absolute;left:50%;bottom:98px;width:max-content;max-width:min(66vw,280px);transform:translateX(-50%);background:var(--paper);color:var(--ink);border-radius:20px 17px 21px 16px;padding:8px 15px;font-size:15px;font-weight:900;line-height:1.5;text-align:left}
-.say .tx2:after{content:"";position:absolute;left:clamp(24px,calc(50% + var(--a,0px)),calc(100% - 24px));bottom:-11px;margin-left:-8px;border:8px solid transparent;border-top:12px solid var(--paper);border-bottom:0}
-.say .tx2 span{display:block;font-size:14px;font-weight:700;line-height:1.7;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--out),opacity .4s}
-.say .tx2{opacity:0;transition:opacity .4s}
-.say.mid .tx2{opacity:1}
-.say.big button{width:150px;height:158px;left:-75px;top:-112px}
-.say.big button img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}
-.say.big .tx2{bottom:122px}
+.say{position:absolute;left:0;top:0;width:128px;height:128px;margin:-64px;opacity:0;transition:opacity 1.1s;pointer-events:none}
+.say.on{opacity:1;pointer-events:auto}
+.say .pf{position:absolute;inset:0;transform:scale(.3);transition:transform 1.1s var(--pop)}.say.on .pf{transform:none}
+.say .fr{width:100%;height:100%;padding:10px;border-radius:58% 42% 55% 45%/52% 58% 42% 48%;animation:morph 6s ease-in-out infinite alternate}
+.say .fr div{width:100%;height:100%;border-radius:inherit;background:var(--cream);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.say .fr img{height:78%;max-width:82%;object-fit:contain}
+.float:has(.chat),.say:has(.chat){z-index:5}
+.say.who2 .fr img{height:auto;width:104%;max-width:none;margin-top:46%}
+.say .chat{left:50%;--cb:calc(100% + 4px)}
 #campin{position:absolute;left:50%;top:52%;width:0;height:0;z-index:7}
 #cbee{position:absolute;left:0;top:0;width:74px;height:74px}
 #cbee img{width:100%;height:100%;object-fit:contain}#cbee img+img{position:absolute;inset:0}
 #cbee img:nth-child(1){animation:flap .16s steps(1) infinite}#cbee img:nth-child(2){animation:flap .16s steps(1) -.08s infinite}
 #caught .btn{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(98px + var(--sb));white-space:nowrap;color:var(--ink)}
 body.incam .page{z-index:27}body.incam .shade{z-index:28}body.incam .sheet,body.incam #koyomi{z-index:29}body.incam #story{z-index:30}
-.say.mid .tx2 span{max-height:130px;opacity:1}
-.say.mid{z-index:4}
 @keyframes morph{to{border-radius:44% 56% 42% 58%/58% 44% 56% 42%}}
 @keyframes bob{50%{transform:translateY(-14px) rotate(3deg)}}
 #caught{position:absolute;inset:0;z-index:8;display:none;background:rgba(14,40,22,.5)}
@@ -401,7 +395,7 @@ body.incam .page{z-index:27}body.incam .shade{z-index:28}body.incam .sheet,body.
   <div class="status"><div class="msg" id="camMsg">準備しています…</div><div id="camRow"></div></div>
 </section>
 <div class="modal" id="permModal"><div class="box"><h3>庭で見る、の前に</h3>
-  <p>スマホを向けた先に、そのあたりの昔の写真や、12のこと、庭のこよみなどが浮かびます。次の3つの許可を順にたずねます。</p>
+  <p>スマホを向けた先に、そのあたりの昔の写真や、庭のいろいろなものが浮かびます。気になるものを押してみてください。次の3つの許可を順にたずねます。</p>
   <ol><li>カメラ（映像はこのスマホの中だけで使います）</li><li>位置情報（いまどこにいるか）</li><li>動きと方向（どちらを向いているか）</li></ol>
   <div class="acts"><button class="btn" id="permNo">やめる</button><button class="btn k" id="permYes">はじめる</button></div></div></div>
 <div class="modal" id="pickModal"><div class="box"><h3 id="pickTitle"></h3><p id="pickText"></p>
@@ -633,11 +627,12 @@ function undig(now) { const h = hole; if (!h) return; hole = null; clearTimeout(
 /* ときどき、キャラやボタンがふきだしで話す（「文章」シートの画面「ひとりごと」で書き換えられる。見出し＝名前、文＝「／」で区切る） */
 const CHAT = {"コナラ": ["ぼくの昔、見てく？", "どんぐりは秋だよ", "背がのびたんだ"], "ビワ": ["実は初夏になるよ", "葉っぱ、大きいでしょ", "昔はもっと小さかったよ"], "ローズマリー": ["いい香りがするよ", "つんつん、のびてます"], "ムクゲ": ["夏に咲くよ", "ハチさん、まだかな"], "ユーカリ": ["ふあ…ねむい", "葉っぱ、まるいでしょ"], "門": ["雨水、あつめてます", "できるまでを見てって"], "定点観察": ["いつも同じ場所から見てるよ", "指でなぞると、昔が見えるよ"], "庭のこよみ": ["押すと、ぜんぶ読めるよ"], "ハチ": ["ぶーん", "花から花へ"], "そのほか": ["昔の写真、あるよ", "こんにちは"], "aroundとは": ["どんな庭？"], "とりくみ": ["何してるの？"], "12のこと": ["ひとつ聞く？"], "庭で見る": ["のぞいてみて"]};
 function lineOf(n) { const row = T('ひとりごと').find(t => t.head.trim() === n), a = row ? row.body.split(/[／\n]/).map(s => s.trim()).filter(Boolean) : CHAT[n]; return a && a.length ? pick(a) : null; }
-function sayOn(el, name, cls) { const t = lineOf(name) || lineOf('そのほか'); if (!t || el.querySelector(':scope>.chat')) return; const c = document.createElement('div'); c.className = 'chat'; c.innerHTML = `<span>${esc(t)}</span>`; if (cls) c.style.setProperty('--cb', cls); el.appendChild(c); setTimeout(() => c.classList.add('bye'), 3000); setTimeout(() => c.remove(), 3230); }
+const T0of = () => performance.now();
+function sayOn(el, name, cls, text) { const t = text || lineOf(name) || lineOf('そのほか'); if (!t || el.querySelector(':scope>.chat')) return; const c = document.createElement('div'); c.className = 'chat'; c.innerHTML = `<span>${esc(t)}</span>`; if (cls) c.style.setProperty('--cb', cls); el.appendChild(c); setTimeout(() => c.classList.add('bye'), 3000); setTimeout(() => c.remove(), 3230); }
 let lastSay = null, dockTurn = 0;
 function chatter() {
   setTimeout(chatter, 2300 + Math.random() * 1700); if (document.hidden) return;
-  if (!$('cam').classList.contains('hidden')) { const f = PL.filter(p => p.fl && p.fl.classList.contains('on') && p !== lastSay); if (f.length && !catching && !$('story').classList.contains('open')) { const p = lastSay = pick(f); sayOn(p.fl, p.name); } return; }
+  if (!$('cam').classList.contains('hidden')) { if (catching || $('story').classList.contains('open')) return; const f = PL.filter(p => p.fl && p.fl.classList.contains('on')).concat(SAY.filter(s => s.e && !s.bye && T0of() - s.until < -4000)).filter(o => o !== lastSay && (o.fl ? o.fx : o.px) > 70 && (o.fl ? o.fx : o.px) < VW - 70); if (f.length) { const o = lastSay = pick(f); o.fl ? sayOn(o.fl, o.name) : sayOn(o.e, 0, '', o.name); } return; }
   if (!live || !entered || touching || fly) return;
   const seen = overlay.filter(o => o.name && o !== lastSay && o.vis && o.sx > 84 && o.sx < VW - 84 && o.sy > 210 && o.sy < VH - 84);
   if (seen.length && ++dockTurn % 3) { const o = lastSay = pick(seen); sayOn(o.e, o.name, o.e.id === 'sign' ? '136px' : o.e.id === 'bee' ? '66px' : ''); if (o.p) hop(o); }
@@ -774,7 +769,7 @@ function stopRub() { if (rub) { rub.remove(); rub = null; if (cur) $('sDate').te
 
 /* 庭のこよみ */
 let kFrom = null;
-const signFrom = () => { const a = kFrom.getBoundingClientRect(), b = $('kb').getBoundingClientRect(); return `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height * .4 - b.top - b.height / 2}px) scale(${a.width / b.width})`; };
+const signFrom = () => { const a = kFrom.getBoundingClientRect(), b = $('kb').getBoundingClientRect(); if (!a.width) return 'scale(.2)'; return `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height * .4 - b.top - b.height / 2}px) scale(${a.width / b.width})`; };
 function openKoyomi(el) { kFrom = el && el.getBoundingClientRect ? el : document.querySelector('#sign .bd');   // 地図の看板が、そのまま大きくなって一覧になる
   const d = today().split('-'), K = $('koyomi'); K.getAnimations({ subtree: true }).forEach(a => a.cancel());
   $('kyList').innerHTML = koyomiRows().map((k, i) => `<div class="ky" style="animation-delay:${.3 + Math.min(i, 9) * .06}s"><b>${k.now ? +d[1] + '/' + +d[2] : esc(k.d)}</b><span>${k.now ? 'きょう。' + esc(k.t) : br(k.t)}</span></div>`).join(''); $('kyList').scrollTop = 0;
@@ -867,35 +862,44 @@ function onPos(p) {
 let home = false; const askPick = far => { if (manual || (posM && far !== true)) return; home = true; posM = gridToM(560 - OFF_X, 640 - OFF_Y); };   // 庭にいないとき・位置がわからないときは、庭のまんなかに立ったつもりで見せる
 const setMsg = t => { if ($('camMsg').textContent !== t) $('camMsg').textContent = t; };
 (function () { const c = $('cam'); let x0 = null, h0 = 0; c.addEventListener('pointerdown', e => { if (!e.target.closest('button')) { x0 = e.clientX; h0 = heading || 0; } }); c.addEventListener('pointermove', e => { if (x0 !== null && !hasCompass) heading = (h0 - (e.clientX - x0) * .25 + 360) % 360; }); c.addEventListener('pointerup', () => x0 = null); })();
-let SAY = [];   // まわりを16等分した向きに、12のことと、aroundとは・庭のこよみ・とりくみ・土の中を並べる。ひと回りすると全部に会える
+/* 12のこと・aroundとは・とりくみ・庭のこよみ・土の中は、向いているあたりのどこかに、ときどきふわっと浮かんで、しばらくすると消える。
+   順番も場所も毎回ちがう。ひととおり出るまでは同じものは出ないので、眺めていれば全部に会える */
+let SAY = [], deck = [], nextUp = 0;
+const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function buildSay() {
-  const first = s => { const t = T(s)[0]; return t ? cut(t.body)[0] : ''; }, W = [
-    { name: 'aroundとは', sub: first('aroundとは'), art: person('西山さん', 3), act: () => openPage('about') },
-    { name: '庭のこよみ', sub: koyomiRows()[Math.min(1, koyomiRows().length - 1)].t, art: ART.board, act: s => openKoyomi(s.e.querySelector('button')) },
-    { name: 'とりくみ', sub: T('とりくみ').map(t => t.head).join('、'), art: person('村瀬さん', 2), act: () => openPage('tori') },
-    { name: '土の中', sub: '押すと、のぞけます', art: ART.kinoko, act: camDig }]; SAY = []; let k = 0;
-  for (let i = 0; i < 16; i++) { if (i % 4 === 0) SAY.push({ dir: i * 22.5, ...W[i / 4], big: 1, e: null }); else { const n = k++, t = storyOf(n); SAY.push({ dir: i * 22.5, name: t.name, sub: cut(t.text)[0], art: ART[n === 7 ? 'bee1' : 'f' + n], bg: COLS[n], act: (s, ev) => openStory(n, ev), e: null }); } }
+  const W = [{ name: 'aroundとは', art: person('西山さん', 1), bg: '#8fb84c', c: 'who2', act: () => openPage('about') }, { name: '庭のこよみ', art: ART.board, bg: '#e2b36b', act: s => openKoyomi(s.e) }, { name: 'とりくみ', art: person('村瀬さん', 1), bg: '#76b4c8', c: 'who2', act: () => openPage('tori') }, { name: '土の中', art: ART.kinoko, bg: '#a8703f', act: camDig }].map(s => ({ ...s, big: 1 }));
+  SAY = W.concat(COLS.map((c, n) => ({ name: storyOf(n).name, art: ART[n === 7 ? 'bee1' : 'f' + n], bg: c, act: (s, ev) => openStory(n, ev) }))).map(s => ({ ...s, e: null })); deck = []; nextUp = performance.now() + 500;
+}
+function deal() {   // 3つに1つは、12のこと以外が混ざるように配る
+  if (!deck.length) { const a = mix(SAY.filter(s => s.big)), b = mix(SAY.filter(s => !s.big)); while (a.length || b.length) { const g = mix([a.shift(), b.shift(), b.shift(), b.shift()].filter(Boolean)); deck.push(...g); } }
+  const i = deck.findIndex(s => !s.e); return i < 0 ? null : deck.splice(i, 1)[0];
+}
+const camX = d => VW / 2 + d / CAM.fov * VW * .56, camRange = () => [Math.min(170, VH * .24), VH - 175];
+const shownNow = () => SAY.filter(s => s.e && !s.bye).map(s => [s.px, s.y]).concat(PL.filter(p => p.fl && p.fl.classList.contains('on')).map(p => [p.fx, p.fy]));
+function freeY(x, far) { const [a, b] = camRange(), all = shownNow(); let best = null, bd = -1; for (let i = 0; i < 12; i++) { const y = a + Math.random() * (b - a), d = Math.min(999, ...all.map(q => Math.hypot(q[0] - x, q[1] - y))); if (d > far) return y; if (d > bd) { bd = d; best = y; } } return bd > far * .8 ? best : null; }
+function floatUp(t) {
+  if (t < nextUp) return; nextUp = t + 900 + Math.random() * 1500; if (shownNow().length >= (VW > 700 ? 7 : 4)) return;
+  const d = (Math.random() * 2 - 1) * CAM.fov * .72, y = freeY(camX(d), 150); if (y === null) return; const s = deal(); if (!s) return;
+  s.dir = (headSm + d + 360) % 360; s.y = y; s.px = camX(d); s.k = .8 + Math.random() * .35; s.ph = Math.random() * 6; s.until = t + 9000 + Math.random() * 6000; s.bye = 0;
+  const e = s.e = document.createElement('button'); e.className = 'say ' + (s.c || ''); e.setAttribute('aria-label', s.name); e.innerHTML = `<div class="pf"><div class="fr" style="background:${s.bg};animation-delay:${-s.ph}s"><div><img src="${s.art}" alt=""></div></div></div>`; e.onclick = ev => { s.act(s, ev); s.until = 0; }; $('floats').appendChild(e); void e.offsetWidth; e.classList.add('on');
 }
 function camDig() { const h = $('campin'); h.innerHTML = holeHTML(); h.classList.remove('bye'); clearTimeout(camDig.t); const bye = () => { h.classList.add('bye'); setTimeout(() => h.innerHTML = '', 330); }; qa('button', h).forEach(b => b.onclick = e => { openStory(+b.dataset.k, e); h.innerHTML = ''; }); h.firstChild.onclick = e => { if (!e.target.closest('button')) bye(); }; camDig.t = setTimeout(bye, 11000); }
-let midNow = null;
 const angDiff = (a, b) => ((a - b + 540) % 360) - 180;
 function camTick() {
   camLoop = requestAnimationFrame(camTick);
   if (heading !== null) { headSm = headSm === null ? heading : (headSm + angDiff(heading, headSm) * .12 + 360) % 360; $('needle').setAttribute('transform', `rotate(${-headSm})`); }
-  if (headSm === null) return; const now = Date.now(), T0 = performance.now(), cb = $('cbee'); cb.style.transform = `translate(${(((T0 / 34) % (VW + 260)) - 130).toFixed(1)}px,${(VH * .53 + Math.sin(T0 / 700) * 26).toFixed(1)}px) scaleX(-1)`;
+  if (headSm === null) return; const now = Date.now(), T0 = performance.now(), cb = $('cbee'), bz = T0 % 26000, bn = Math.floor(T0 / 26000); cb.style.visibility = bz < 13000 ? '' : 'hidden'; cb.style.transform = `translate(${(bz / 13000 * (VW + 160) - 90).toFixed(1)}px,${(VH * (.25 + (bn * 37 % 50) / 100) + Math.sin(T0 / 600) * 26).toFixed(1)}px) scaleX(-1)`;
   if (posM) PL.forEach((p, i) => {
     const L = listOf(p); if (!L.length) return; const dx = p.m.x - posM.x, dy = p.m.y - posM.y, dist = Math.hypot(dx, dy), d = angDiff((Math.atan2(dx, dy) / rad + 360) % 360, headSm), on = Math.abs(d) < CAM.fov && dist < CAM.maxDist && now > (p.gone || 0);
-    if (!p.fl) { if (!on) return; const x = L[p.turn % L.length], e = p.fl = document.createElement('button'); e.className = 'float'; e.style.setProperty('--fc', FC[i % 5]); e.innerHTML = `<div class="fr" style="animation-delay:${-i}s,${-i * 1.3}s"><div><img src="${THUMB[x.id] || ''}" alt=""></div></div><img class="lfi" src="${artFor(p)}" alt=""><em>${x.date ? x.date.slice(0, 4) + '年' + +x.date.slice(5, 7) + '月' : p.name}</em>`; big(x.id, true).then(s => e.querySelector('.fr img').src = s).catch(() => { }); e.onclick = () => grab(p, x, e); $('floats').appendChild(e); p.fx = null; }
-    const e = p.fl, k = clamp(1.2 - dist / CAM.maxDist * .6, .62, 1.15), tx = VW / 2 + d / CAM.fov * VW * .56, ty = VH * (.35 + ((i % 3) - 1) * .11); p.fx = p.fx === null ? tx : p.fx + (tx - p.fx) * .16; e.style.transform = `translate(${p.fx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${k.toFixed(2)})`; e.classList.toggle('on', on);
+    if (!p.fl) { if (!on) return; const x = L[p.turn % L.length], e = p.fl = document.createElement('button'); e.className = 'float'; e.style.setProperty('--fc', FC[i % 5]); e.innerHTML = `<div class="fr" style="animation-delay:${-i}s,${-i * 1.3}s"><div><img src="${THUMB[x.id] || ''}" alt=""></div></div><img class="lfi" src="${artFor(p)}" alt=""><em>${x.date ? x.date.slice(0, 4) + '年' + +x.date.slice(5, 7) + '月' : p.name}</em>`; big(x.id, true).then(s => e.querySelector('.fr img').src = s).catch(() => { }); e.onclick = () => grab(p, x, e); $('floats').appendChild(e); p.fx = null; p.fy = freeY(clamp(camX(d), 0, VW), 150) ?? camRange()[0] + Math.random() * (camRange()[1] - camRange()[0]) * .8; p.until = now + 11000 + Math.random() * 7000; }
+    if (now > p.until && on && !catching) { p.gone = now + 3500 + Math.random() * 5000; p.turn++; const old = p.fl; p.fl = null; old.classList.remove('on'); setTimeout(() => old.remove(), 950); return; }
+    if (!on && Math.abs(d) > 75) { p.fl.remove(); p.fl = null; return; }
+    const e = p.fl, k = clamp(1.2 - dist / CAM.maxDist * .6, .62, 1.15), tx = camX(d), ty = p.fy; p.fx = p.fx === null ? tx : p.fx + (tx - p.fx) * .16; e.style.transform = `translate(${p.fx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${k.toFixed(2)})`; e.classList.toggle('on', on);
   });
-  // 12のこと：向いた先に浮かび、まんなかに来ると文が出る。押すと話がはじまる
-  const near = SAY.map(s => ({ s, d: angDiff(s.dir, headSm) })).filter(o => Math.abs(o.d) < 31);
-  const mid = near.slice().sort((a, b) => (Math.abs(a.d) - (a.s === midNow ? 6 : 0)) - (Math.abs(b.d) - (b.s === midNow ? 6 : 0)))[0]; midNow = mid && mid.s;
+  if (!catching) floatUp(T0);
   SAY.forEach(s => {
-    const o = near.find(q => q.s === s); if (!o) { if (s.e) s.e.classList.remove('on', 'mid'); return; }
-    if (!s.e) { const e = s.e = document.createElement('div'); e.className = 'say' + (s.big ? ' big' : ''); e.innerHTML = `<div class="tx2">${esc(s.name)}<span>${esc(s.sub)}</span></div><button aria-label="${esc(s.name)}">${s.big ? `<img src="${s.art}" alt="">` : `<i class="cir" style="background:${s.bg}"><img src="${s.art}" alt=""></i>`}</button>`; e.lastChild.onclick = ev => s.act(s, ev); $('floats').appendChild(e); s.x = null; void e.offsetWidth; }
-    const x = VW / 2 + o.d / CAM.fov * VW * .56; s.x = s.x === null ? x : s.x + (x - s.x) * .16; s.e.style.transform = `translate(${s.x.toFixed(1)}px,${(VH * .8).toFixed(1)}px)`; s.e.classList.add('on'); s.e.classList.toggle('mid', o === mid && Math.abs(o.d) < 16);
-    const tx = s.e.firstChild, w = Math.min(VW * .66, 280) / 2 + 8; sh = clamp(s.x, w, VW - w) - s.x; tx.style.marginLeft = sh + 'px'; tx.style.setProperty('--a', -sh + 'px');
+    if (!s.e) return; const d = angDiff(s.dir, headSm); if (!s.bye && (T0 > s.until || Math.abs(d) > 75)) { s.bye = T0; s.e.classList.remove('on'); } if (s.bye && T0 - s.bye > 1200) { s.e.remove(); s.e = null; return; }
+    s.px = camX(d); const m = reduced ? 0 : 1; s.e.style.transform = `translate(${(s.px + Math.sin(T0 / 1900 + s.ph) * 16 * m).toFixed(1)}px,${(s.y + Math.sin(T0 / 1400 + s.ph * 2) * 17 * m - (s.bye ? (T0 - s.bye) / 28 : 0)).toFixed(1)}px) scale(${s.k.toFixed(2)}) rotate(${(Math.sin(T0 / 2300 + s.ph) * 5 * m).toFixed(1)}deg)`;
   });
   if (!catching) setMsg((manual ? '選んだ場所から見ています。' : home ? '庭のまんなかから見ています。' : '') + (hasCompass ? 'ゆっくりまわりを見てください' : '横になぞってください'));
 }
