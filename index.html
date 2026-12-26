@@ -108,10 +108,10 @@ h1,h2,h3{font-family:var(--min);font-weight:600;letter-spacing:.04em}
 /* ---------- 入口 ---------- */
 #intro{position:fixed;inset:0;z-index:30;background:var(--cream);overflow:hidden;color:var(--g);text-align:center}
 #intro.out{pointer-events:none}
-#intro .ttl{position:absolute;left:0;right:0;top:calc(6.5vh + var(--st));font-family:var(--min)}
+#intro .ttl{position:absolute;left:0;right:0;top:calc(9vh + var(--st));font-family:var(--min)}
 #intro .ttl b{display:block;font-size:clamp(27px,7.6vw,42px);font-weight:600;line-height:1.25;letter-spacing:.01em}
 #intro .ttl span{display:block;font-size:15px;letter-spacing:.3em;margin-top:8px;color:var(--ink)}
-#ring{position:absolute;left:50%;top:43%;width:0;height:0}
+#ring{position:absolute;left:50%;top:51%;width:0;height:0}
 #rot{position:absolute;width:0;height:0;animation:spin 60s linear infinite}
 #rot:before,#rot:after{content:"";position:absolute;border-radius:50%;border:1px solid var(--g);inset:calc(var(--r)*-1)}
 #rot:after{inset:calc(var(--r)*-.74);border-width:1px;opacity:.5}
@@ -120,11 +120,8 @@ h1,h2,h3{font-family:var(--min);font-weight:600;letter-spacing:.04em}
 .slot img{height:70%;width:70%}
 @keyframes spin{to{transform:rotate(360deg)}}
 #words{position:absolute;left:0;top:0;width:200px;transform:translate(-50%,-50%);font-family:var(--min);font-weight:500;font-size:16px;line-height:1.95;letter-spacing:.06em;color:var(--ink)}
-#strip{position:absolute;left:50%;bottom:calc(12.5vh + var(--sb));transform:translateX(-50%);display:flex;gap:14px}
-#strip div{flex:none;width:clamp(220px,58vw,460px);height:21vh;border-radius:10px;overflow:hidden;background:var(--sagel)}
-#strip img,[data-p]{opacity:0;transition:opacity .7s}
-#strip img.show,[data-p].show{opacity:1}
-#strip img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+[data-p]{opacity:0;transition:opacity .7s}
+[data-p].show{opacity:1}
 #enterBtn{position:absolute;left:50%;bottom:calc(4vh + var(--sb));transform:translateX(-50%)}
 .btn{display:inline-block;background:var(--white);color:var(--g);border:1px solid var(--g);border-radius:999px;padding:10px 26px;font-size:14.5px;font-weight:400;letter-spacing:.06em}
 .btn.k{background:var(--g);color:var(--white)}
@@ -132,7 +129,7 @@ h1,h2,h3{font-family:var(--min);font-weight:600;letter-spacing:.04em}
 .flyer{position:fixed;z-index:40;pointer-events:none;left:0;top:0;border-radius:50%;background:var(--white);padding:6px}
 .flyer img{width:100%;height:100%;object-fit:contain}
 
-@media (min-width:700px){#intro .ttl{top:5vh}#intro .ttl br{display:none}}
+@media (min-width:700px){#intro .ttl{top:5.5vh}#intro .ttl br{display:none}}
 /* ---------- 写真のカード ---------- */
 .shade{position:fixed;inset:0;z-index:19;background:rgba(25,40,27,.6);opacity:0;pointer-events:none;transition:opacity .45s}
 .shade.on{opacity:1;pointer-events:auto}
@@ -360,7 +357,6 @@ body.incam .page{z-index:27}body.incam .shade{z-index:28}body.incam .sheet,body.
 <section id="intro" aria-label="入口">
   <div class="ttl"><b>around <br>ryusenji field</b><span>庭の記録</span></div>
   <div id="ring"><div id="rot"></div><div id="words"></div></div>
-  <div id="strip" aria-hidden="true"><div><img alt=""></div><div><img alt=""></div><div><img alt=""></div></div>
   <button id="enterBtn" class="btn">庭にはいる</button>
 </section>
 
@@ -393,11 +389,11 @@ body.incam .page{z-index:27}body.incam .shade{z-index:28}body.incam .sheet,body.
   <div id="campin" class="hole"></div><div id="floats"></div><div id="caught"><div class="bx"><img alt=""></div><p></p></div>
   <div class="camhud"><button id="camBack">← 地図</button><button id="camFix">立ち位置を直す</button></div>
   <svg id="compass" viewBox="-30 -30 60 60" aria-hidden="true"><circle r="28" fill="#fffaf0"/><g id="needle"><path d="M0-22 L7 0 L-7 0Z" fill="#34702f"/><path d="M0 22 L7 0 L-7 0Z" fill="#cbd4b7"/><text y="-9" text-anchor="middle" font-size="9" fill="#fff">北</text></g></svg>
-  <div class="status"><div class="msg" id="camMsg">準備しています…</div><button id="camWalk" class="hidden">前へ進む</button></div>
+  <div class="status"><div class="msg" id="camMsg">準備しています…</div></div>
 </section>
 <div class="modal" id="permModal"><div class="box"><h3>庭で見る、の前に</h3>
   <p>スマホを向けた先に、そのあたりの昔の写真が浮かびます。押すと広がって、もう一度押すとはじけます。歩いていると、ほかのものも見つかるかもしれません。次の3つの許可を順にたずねます。</p>
-  <ol><li>カメラ（映像はこのスマホの中だけで使います）</li><li>位置情報（いまどこにいるか）</li><li>動きと方向（どちらを向いているか）</li></ol>
+  <ol><li>カメラ（映像はこのスマホの中だけで使います）</li><li>位置情報（いまどこにいるか）</li><li>動きと方向（どちらを向いて、どれだけ歩いたか）</li></ol>
   <div class="acts"><button class="btn" id="permNo">やめる</button><button class="btn k" id="permYes">はじめる</button></div></div></div>
 <div class="modal" id="pickModal"><div class="box"><h3 id="pickTitle"></h3><p id="pickText"></p>
   <div id="pickMap"><img src="map.webp" alt=""><div id="pickArrow"></div><div id="pickDot"></div></div><div class="dirs" id="dirBox"></div>
@@ -457,11 +453,9 @@ function pageIds(name, n, from) {
 }
 /* 小さい写真を先に出し、大きい写真が来たら差し替える */
 function setPic(im, id) {
-  if (!id || im.dataset.now === id) return; im.dataset.now = id; const s = (D.pics || {})[id] || (savedPics || {})[id] || THUMB[id]; if (s) { im.src = s; im.classList.add('show'); }
+  if (!id || im.dataset.now === id) return; im.dataset.now = id; const s = THUMB[id]; if (s) { im.src = s; im.classList.add('show'); }
   big(id + '@' + (VW < 700 ? 1000 : 1200), true).then(b => { if (im.dataset.now === id) { im.src = b; im.classList.add('show'); } }).catch(() => { delete im.dataset.now; });
 }
-let savedPics = null;
-function fillIntro(d) { if (!d) return; savedPics = d.pics || savedPics; const ids = pageIds('入口', 3, d); qa('#strip img').forEach((im, i) => setPic(im, ids[i])); }
 const showPics = id => qa('[data-p]', $('p-' + id)).forEach(im => setPic(im, im.dataset.p));
 async function getThumbs() { if (demo) { THUMB = demo.thumbs; return; } try { const j = await (await fetch(API + '?thumbs=1')).json(); if (j.thumbs) THUMB = j.thumbs; } catch (e) { } }
 const memo = new Map(), queue = []; let busy = 0;
@@ -635,7 +629,7 @@ function setSky() {
 /* ===== 入口 ===== */
 let entered = false, ready = false;
 function buildIntro() {
-  const r = Math.min(VW * .36, VH * .172, 190); $('rot').style.setProperty('--r', r + 'px'); $('rot').style.setProperty('--s', Math.min(56, r * .43) + 'px'); const ch = ['donguri', 0, 'mukuge', 0, 0, 'biwa', 0, 'rosemary', 0, 0, 'yukari', 0];
+  const r = Math.min(VW * .395, VH * .205, 250); $('rot').style.setProperty('--r', r + 'px'); $('rot').style.setProperty('--s', Math.min(84, r * .4) + 'px'); const ch = ['donguri', 0, 'mukuge', 0, 0, 'biwa', 0, 'rosemary', 0, 0, 'yukari', 0];
   $('rot').innerHTML = ch.map((c, k) => { const a = (k * 30 - 90) * rad; return `<div class="slot" style="left:${r * Math.cos(a)}px;top:${r * Math.sin(a)}px"><div><img class="${c ? 'big' : ''}" data-c="${c || ''}" src="${ART[c || 'f' + k]}" alt=""></div></div>`; }).join('');
   $('words').innerHTML = '土を育み、<br>いのちを繋ぐ。';
 }
@@ -825,12 +819,13 @@ function setLive(v) { v = v && $('cam').classList.contains('hidden'); live = v; 
 document.addEventListener('visibilitychange', () => { if (document.hidden) { vel.x = vel.y = 0; } else setSky(); });
 
 /* ===== 庭で見る（カメラ・位置・向き） ===== */
-let stream = null, geoId = null, heading = null, headSm = null, posM = null, posT = null, sure = false, guideT = 0, gpsRaw = null, gpsAcc = null, offset = { x: 0, y: 0 }, manual = false, camLoop = null, hasCompass = false, orient = false, catching = false;
+let stream = null, geoId = null, heading = null, headSm = null, posM = null, posT = null, guideT = 0, gpsRaw = null, gpsAcc = null, offset = { x: 0, y: 0 }, manual = false, camLoop = null, hasCompass = false, orient = false, catching = false;
 const FC = ['#d9c05c', '#96a480', '#fdfcf7', '#bccacb', '#34702f'];
 function openCam() { closeSheet(); closePages(); if (!$('cam').classList.contains('hidden')) return; setLive(false); document.body.classList.add('incam'); qa('.back').forEach(b => b.textContent = '← もどる'); $('cam').classList.remove('hidden'); $('permModal').classList.add('on'); }
 async function startCam() {
   $('permModal').classList.remove('on'); setMsg('カメラを準備しています…'); guideT = 0; hist.length = 0; if (!posM) askPick(); buildSay();
-  try { if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') { if (await DeviceOrientationEvent.requestPermission() === 'granted') listenOrient(); } else listenOrient(); } catch (e) { }
+  const ask = async (E, go) => { try { if (E && typeof E.requestPermission === 'function') { if (await E.requestPermission() === 'granted') go(); } else go(); } catch (e) { } };
+  await Promise.all([ask(window.DeviceOrientationEvent, listenOrient), ask(window.DeviceMotionEvent, listenSteps)]);
   try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false }); $('video').srcObject = stream; $('video').style.display = ''; } catch (e) { $('video').style.display = 'none'; }
   if ($('cam').classList.contains('hidden')) return stopCam();
   if (navigator.geolocation) geoId = navigator.geolocation.watchPosition(onPos, () => { if (home || !posM) askPick(true); }, { enableHighAccuracy: true, maximumAge: 1000, timeout: 15000 }); else askPick(true);
@@ -845,15 +840,34 @@ function listenOrient() {
 }
 const hist = [];
 function onPos(p) {
-  hist.push(toM(p.coords.latitude, p.coords.longitude)); if (hist.length > 5) hist.shift(); gpsAcc = p.coords.accuracy; gpsRaw = { x: hist.reduce((a, b) => a + b.x, 0) / hist.length, y: hist.reduce((a, b) => a + b.y, 0) / hist.length };
+  hist.push(toM(p.coords.latitude, p.coords.longitude)); if (hist.length > (stepped ? 2 : 5)) hist.shift(); gpsAcc = p.coords.accuracy; gpsRaw = { x: hist.reduce((a, b) => a + b.x, 0) / hist.length, y: hist.reduce((a, b) => a + b.y, 0) / hist.length };
   if (Math.hypot(gpsRaw.x - GARDEN_C.x, gpsRaw.y - GARDEN_C.y) > CAM.farFromGarden) return askPick(true);
   // 庭の中で位置が取れたら、場所を選んだあとでも、歩いた位置に合わせて動く。選んだ場所が近ければ（15m以内）、GPSとのずれとして覚える
   if (manual) { manual = false; const o = { x: posT.x - gpsRaw.x, y: posT.y - gpsRaw.y }; if (Math.hypot(o.x, o.y) < 15) offset = o; }
-  home = sure = false; posT = { x: gpsRaw.x + offset.x, y: gpsRaw.y + offset.y };
+  const g = { x: gpsRaw.x + offset.x, y: gpsRaw.y + offset.y }, d = home ? 99 : Math.hypot(g.x - posT.x, g.y - posT.y); home = false;
+  // 歩数で進んでいるときは、位置情報で少しずつ直す（大きくずれたら、位置情報に合わせる）
+  const k = !stepped || d > Math.max(12, (gpsAcc || 0) * 1.5) ? 1 : performance.now() - stepAt < 3000 ? .25 : .08; posT = { x: posT.x + (g.x - posT.x) * k, y: posT.y + (g.y - posT.y) * k };
 }
-let home = false; const askPick = far => { if (far === true) sure = true; if (manual || (posM && (home || far !== true))) return; home = true; posM = gridToM(560 - OFF_X, 640 - OFF_Y); posT = { ...posM }; };   // 庭にいないとき・位置がわからないときは、庭のまんなかに立ったつもりで見せる
-/* 家で試すとき：向いている方へ3m進む（庭の外へは出ない）。庭にいるときは、ボタンを出さない */
-$('camWalk').onclick = () => { if (!posT || headSm === null) return; const n = { x: posT.x + Math.sin(headSm * rad) * 3, y: posT.y + Math.cos(headSm * rad) * 3 }, far = p => Math.hypot(p.x - GARDEN_C.x, p.y - GARDEN_C.y); if (far(n) > 24 && far(n) > far(posT)) { toast('ここから先は、庭の外です。向きを変えてください。', 2500); return; } posT = n; };
+let home = false; const askPick = far => { if (manual || (posM && (home || far !== true))) return; home = true; posM = gridToM(560 - OFF_X, 640 - OFF_Y); posT = { ...posM }; };   // 庭にいないとき・位置がわからないときは、庭のまんなかに立ったつもりで見せる
+/* 歩いた分だけ進む：スマホの揺れで歩数を数え、向いている方へ進める。位置情報が弱い所や、庭から離れた場所（家など）でも、歩けば近くの写真に替わる
+   step：1歩を何mとするか、shake：どれくらいの揺れから1歩とみなすか（小さいほど数えやすい）、turnPhoto：何m歩くと、同じ場所の写真が別の日付に替わるか */
+const WALK = { step: .6, shake: .55, turnPhoto: 4 };
+const stepper = { g: null, v: 0, t: 0, up: false, last: 0, run: 0 };
+function feel(m, t) {   // m：揺れの大きさ、t：時刻（ミリ秒）。1歩とみなしたら、進める歩数を返す
+  const S = stepper, dt = S.t ? clamp(t - S.t, 1, 100) : 16; S.t = t; if (S.g === null) S.g = m;
+  S.g += (m - S.g) * dt / 900; S.v += (m - S.g - S.v) * Math.min(1, dt / 70);
+  if (S.up) { if (S.v < WALK.shake * .2) S.up = false; return 0; }
+  if (S.v < WALK.shake || t - S.last < 300) return 0;
+  S.up = true; S.run = t - S.last < 1300 ? S.run + 1 : 1; S.last = t; return S.run < 3 ? 0 : S.run === 3 ? 3 : 1;   // 3回続けて揺れたら歩いているとみなす（持ちかえただけの揺れは数えない）
+}
+let stepAt = 0, stepped = false, edgeT = 0;
+function goSteps(n) {
+  if (!posT || headSm === null || $('cam').classList.contains('hidden') || catching) return; stepAt = performance.now(); stepped = true;
+  const q = { x: posT.x + Math.sin(headSm * rad) * WALK.step * n, y: posT.y + Math.cos(headSm * rad) * WALK.step * n }, far = p => Math.hypot(p.x - GARDEN_C.x, p.y - GARDEN_C.y);
+  if (home && far(q) > 24 && far(q) > far(posT)) { if (stepAt - edgeT > 12000) { edgeT = stepAt; toast('庭のはしまで来ました。向きを変えて歩いてください。', 2500); } return; } posT = q;
+}
+let moving = false;
+function listenSteps() { if (moving) return; moving = true; addEventListener('devicemotion', e => { const a = e.accelerationIncludingGravity; if (!a || a.x === null) return; const n = feel(Math.hypot(a.x, a.y, a.z), performance.now()); if (n) goSteps(n); }); }
 const setMsg = t => { if ($('camMsg').textContent !== t) $('camMsg').textContent = t; };
 (function () { const c = $('cam'); let x0 = null, h0 = 0; c.addEventListener('pointerdown', e => { if (!e.target.closest('button')) { x0 = e.clientX; h0 = heading || 0; } }); c.addEventListener('pointermove', e => { if (x0 !== null && !hasCompass) heading = (h0 - (e.clientX - x0) * .25 + 360) % 360; }); c.addEventListener('pointerup', () => x0 = null); })();
 /* 庭で見るの主役は写真。12のこと・aroundとは・とりくみ・庭のこよみ・土の中は、歩いたり見回したりしていると、たまに1つだけ見つかる。
@@ -888,12 +902,12 @@ function camTick() {
   if (heading !== null) { headSm = headSm === null ? heading : (headSm + angDiff(heading, headSm) * .12 + 360) % 360; $('needle').setAttribute('transform', `rotate(${-headSm})`); }
   if (headSm === null) return; const now = Date.now(), T0 = performance.now();
   if (posM && posT) { posM.x += (posT.x - posM.x) * .06; posM.y += (posT.y - posM.y) * .06; }
-  $('camWalk').classList.toggle('hidden', !(home && sure) || catching);
   // 向いた先の、近い場所から3か所まで。近くに何もないときは、向いた先でいちばん近い1か所（出ている写真は、少し離れるまで残してちらつきを防ぐ）
   const see = posM ? PL.filter(p => listOf(p).length).map(p => { const dx = p.m.x - posM.x, dy = p.m.y - posM.y, s = p.fl ? 1 : 0; p.dist = Math.hypot(dx, dy); p.dir = angDiff((Math.atan2(dx, dy) / rad + 360) % 360, headSm); if (p.dist < CAM.here + s) p.dir = clamp(p.dir, -14, 14); return { p, ok: Math.abs(p.dir) < CAM.fov + s * 6, near: p.dist < CAM.near + s * 2, key: p.dist - s * 1.5 }; }).filter(q => q.ok).sort((a, b) => a.key - b.key) : [], nr = see.filter(q => q.near), show = new Set((nr.length ? nr.slice(0, CAM.max) : see.slice(0, 1)).map(q => q.p));
   if (posM) PL.forEach((p, i) => {
     const L = listOf(p); if (!L.length) return; const dist = p.dist, d = p.dir, on = show.has(p) && now > (p.gone || 0);
-    if (!p.fl) { if (!on) return; const x = L[p.turn % L.length], e = p.fl = document.createElement('button'); e.className = 'float'; e.innerHTML = `<div class="fr" style="animation-delay:${-i * 1.3}s"><div><img src="${THUMB[x.id] || ''}" alt=""></div><em>${esc(p.name)}${x.date ? '　' + x.date.slice(0, 4) + '年' + +x.date.slice(5, 7) + '月' : ''}</em></div>`; big(x.id, true).then(s => e.querySelector('.fr img').src = s).catch(() => { }); e.onclick = () => grab(p, x, e); $('floats').appendChild(e); p.fx = null; p.fy = freeY(clamp(camX(d), 0, VW), 150) ?? camRange()[0] + Math.random() * (camRange()[1] - camRange()[0]) * .8; p.until = now + 22000 + Math.random() * 12000; }
+    if (!p.fl) { if (!on) return; const x = L[p.turn % L.length], e = p.fl = document.createElement('button'); e.className = 'float'; e.innerHTML = `<div class="fr" style="animation-delay:${-i * 1.3}s"><div><img src="${THUMB[x.id] || ''}" alt=""></div><em>${esc(p.name)}${x.date ? '　' + x.date.slice(0, 4) + '年' + +x.date.slice(5, 7) + '月' : ''}</em></div>`; big(x.id, true).then(s => e.querySelector('.fr img').src = s).catch(() => { }); e.onclick = () => grab(p, x, e); $('floats').appendChild(e); p.fx = null; p.fy = freeY(clamp(camX(d), 0, VW), 150) ?? camRange()[0] + Math.random() * (camRange()[1] - camRange()[0]) * .8; p.until = now + 22000 + Math.random() * 12000; p.from = { ...posM }; p.since = now; }
+    if (L.length > 1 && on && !catching && now - p.since > 3500 && Math.hypot(posM.x - p.from.x, posM.y - p.from.y) > WALK.turnPhoto) { p.gone = now + 500; p.turn++; const old = p.fl; p.fl = null; old.classList.remove('on'); setTimeout(() => old.remove(), 950); return; }   // 歩いたら、同じ場所でも別の日付の写真に替わる
     if (now > p.until && on && !catching) { p.gone = now + 1500 + Math.random() * 2500; p.turn++; const old = p.fl; p.fl = null; old.classList.remove('on'); setTimeout(() => old.remove(), 950); return; }
     if (!on && !catching) { const old = p.fl; p.fl = null; p.turn++; p.gone = now + 1200; old.classList.remove('on'); setTimeout(() => old.remove(), 1150); return; }   // 離れたら消え、次に近づいたときは別の日付の写真
     const e = p.fl, k = clamp(1.25 - dist / CAM.near * .5, .62, 1.2), tx = camX(d), ty = p.fy; p.fx = p.fx === null ? tx : p.fx + (tx - p.fx) * .16; e.style.transform = `translate(${p.fx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${k.toFixed(2)})`; e.classList.toggle('on', on);
@@ -940,10 +954,10 @@ $('pickYes').onclick = () => { if (!pickP) return; const m = gridToM(pickP.x - O
 
 /* ===== はじめる ===== */
 (async function () {
-  measure(); buildIntro(); setSky(); setInterval(setSky, 6e4); requestAnimationFrame(frame); const t0 = performance.now(), old = savedData(); fillIntro(old);
+  measure(); buildIntro(); setSky(); setInterval(setSky, 6e4); requestAnimationFrame(frame); const t0 = performance.now(), old = savedData();
   const net = getData().catch(() => null), m = $('map'), pic = m.complete ? 0 : new Promise(r => m.onload = m.onerror = r);
   let d = await Promise.race([net, wait(old ? 2500 : 15000)]), late = !d;
-  D = d || old || SPARE; fillIntro(D); const na = s => String(s ?? '').replace(/(村瀬|西山)さん/g, '$1'); D.texts = (D.texts || []).map(t => ({ ...t, who: na(t.who), head: na(t.head), body: na(t.body) })); D.photos = (D.photos || []).map(p => ({ ...p, word: na(p.word) })); D.koyomi = (D.koyomi || []).map(k => ({ ...k, t: na(k.t) })); if (late && !old) toast('写真をよみこめませんでした。時間をおいて、開き直してください。', 9000);
+  D = d || old || SPARE; const na = s => String(s ?? '').replace(/(村瀬|西山)さん/g, '$1'); D.texts = (D.texts || []).map(t => ({ ...t, who: na(t.who), head: na(t.head), body: na(t.body) })); D.photos = (D.photos || []).map(p => ({ ...p, word: na(p.word) })); D.koyomi = (D.koyomi || []).map(k => ({ ...k, t: na(k.t) })); if (late && !old) toast('写真をよみこめませんでした。時間をおいて、開き直してください。', 9000);
   buildPlaces(); buildMap(); buildPages(); const w = T('入口').map(t => br(t.body)); if (w.length) $('words').innerHTML = w[Math.floor(Math.random() * w.length)].replace('、', '、<br>');
   const mc = (D.credits || []).find(c => /航空写真|地図/.test(c.k)); if (mc) $('mapCredit').textContent = mc.v;
   await pic; ready = true; $('enterBtn').onclick = enter; setTimeout(enter, Math.max(300, 3200 - (performance.now() - t0))); getThumbs();
