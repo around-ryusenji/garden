@@ -15,7 +15,7 @@
 <style>
 /* around ryusenji field 庭の記録（2026/12/26 見た目を作り直し：白・緑・黄・青、線画、明朝。写真の並べ方と細部を直した2回目の版）
    文・写真は、Googleドライブの「around-庭の記録」とスプレッドシート「around-設定」から読み込みます。
-   地図は map.webp、線画は art.js、入口や見出しの写真は photo-（名前）.webp に入っています。 */
+   地図は map.webp、線画は art.jsに入っています。入口と見出しの写真も、ドライブの「ページの写真」フォルダから読みます。 */
 :root{--white:#fdfcf7;--cream:#f4eddd;--g:#34702f;--gd:#24402b;--sage:#96a480;--sagel:#d9dbc6;--ye:#fdeaa8;--must:#d9c05c;--ol:#938b36;--bl:#bbc4c3;--ink:#26332a;--sub:#5d6a5c;--line:#d5d6c3;--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom);--out:cubic-bezier(.2,.8,.2,1);--min:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;--got:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--sage);color:var(--ink);font-family:var(--got);font-weight:400;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
@@ -121,8 +121,10 @@ h1,h2,h3{font-family:var(--min);font-weight:600;letter-spacing:.04em}
 @keyframes spin{to{transform:rotate(360deg)}}
 #words{position:absolute;left:0;top:0;width:200px;transform:translate(-50%,-50%);font-family:var(--min);font-weight:500;font-size:16px;line-height:1.95;letter-spacing:.06em;color:var(--ink)}
 #strip{position:absolute;left:50%;bottom:calc(12.5vh + var(--sb));transform:translateX(-50%);display:flex;gap:14px}
-#strip img{width:clamp(220px,58vw,460px);height:21vh;object-fit:cover;border-radius:10px;background:var(--sagel)}
-#strip img:nth-child(1){object-position:60% 40%}
+#strip div{flex:none;width:clamp(220px,58vw,460px);height:21vh;border-radius:10px;overflow:hidden;background:var(--sagel)}
+#strip img,[data-p]{opacity:0;transition:opacity .7s}
+#strip img.show,[data-p].show{opacity:1}
+#strip img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
 #enterBtn{position:absolute;left:50%;bottom:calc(4vh + var(--sb));transform:translateX(-50%)}
 .btn{display:inline-block;background:var(--white);color:var(--g);border:1px solid var(--g);border-radius:999px;padding:10px 26px;font-size:14.5px;font-weight:400;letter-spacing:.06em}
 .btn.k{background:var(--g);color:var(--white)}
@@ -239,12 +241,13 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .clg h1{font-size:clamp(50px,15vw,124px);line-height:1.15;color:var(--g);letter-spacing:0;margin:0 0 20px}
 .clg .ld{max-width:32em;font-size:15.5px;line-height:2;margin:44px 0 0}
 .duo{position:relative;margin:0 0 34px}
-.duo .w{width:88%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;background:var(--sagel)}
+.duo .w{width:88%;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:var(--sagel)}
+.duo .w img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
 .duo .s{position:absolute;right:0;bottom:-26px;width:36%;aspect-ratio:1/1.08;padding:7px;background:#fff;box-shadow:0 3px 14px rgba(30,45,30,.2);transform:rotate(3.5deg)}
 .duo .s img{width:100%;height:100%;object-fit:cover}
 .band .duo{margin:4px 0 58px}
 .one{margin:0 0 30px}
-.one img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;background:var(--sagel)}
+.one img{max-width:100%;max-height:78dvh;min-height:150px;border-radius:6px}
 .one figcaption{font-size:10.5px;opacity:.85;margin-top:6px;text-align:right}
 .stand{padding-bottom:30px}.stand .in{max-width:808px}.stand h1{font-size:clamp(36px,10vw,64px);line-height:1.35;margin:0}
 .band h1{font-size:clamp(34px,9.6vw,60px);margin:0;line-height:1.3}
@@ -264,9 +267,12 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .credits p{margin:0 0 6px}
 .tcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));min-height:58dvh}
 .tc{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:56px 30px;font-size:15px;line-height:1.95;min-height:330px}
-.tc.ph{color:#fff;background-size:cover;background-position:50%}
+.tc.ph{color:#fff;background:var(--gd);overflow:hidden}
+.tc.ph>*{position:relative;z-index:1}
+.tc.ph:before{content:"";position:absolute;inset:0;z-index:1;background:rgba(25,40,27,.52)}
+.tc>img.bgi{position:absolute;z-index:0;inset:0;width:100%;height:100%;margin:0;object-fit:cover;object-position:50% 58%}
 .tc p{margin:0;max-width:22em}
-.tc>img{height:70px;width:70px;margin:0 0 18px}
+.tc>img:not(.bgi){height:70px;width:70px;margin:0 0 18px}
 .tc b{display:block;font-family:var(--min);font-size:26px;font-weight:600;color:var(--g);line-height:1.4;margin-bottom:12px}
 .tc.ph b{color:#fff}
 #wheel{position:relative;margin:22px 0 0;left:50%;transform:translateX(-50%)}
@@ -354,7 +360,7 @@ body.incam .page{z-index:27}body.incam .shade{z-index:28}body.incam .sheet,body.
 <section id="intro" aria-label="入口">
   <div class="ttl"><b>around <br>ryusenji field</b><span>庭の記録</span></div>
   <div id="ring"><div id="rot"></div><div id="words"></div></div>
-  <div id="strip" aria-hidden="true"><img src="photo-konara.webp" alt=""><img src="photo-niwa.webp" alt=""><img src="photo-mukuge.webp" alt=""></div>
+  <div id="strip" aria-hidden="true"><div><img alt=""></div><div><img alt=""></div><div><img alt=""></div></div>
   <button id="enterBtn" class="btn">庭にはいる</button>
 </section>
 
@@ -443,6 +449,20 @@ async function getData() {
   try { localStorage.setItem('around-data', JSON.stringify(j)); } catch (e) { } return j;
 }
 const savedData = () => { try { return JSON.parse(localStorage.getItem('around-data')); } catch (e) { return null; } };
+/* 入口と見出しの写真（ドライブの「ページの写真」フォルダ）。足りないときは「写真」フォルダの新しい写真を、場所が重ならないように使う */
+function pageIds(name, n, from) {
+  const d = from || D, ids = ((d.page || {})[name] || []).slice(0, n), cr = (d.credits || []).map(c => c.k), seen = {};
+  if (ids.length < n) (d.photos || []).filter(p => p.date && !cr.includes(p.folder)).sort((a, b) => a.date < b.date ? 1 : -1).forEach(p => { if (ids.length < n && !seen[p.folder] && !ids.includes(p.id)) { seen[p.folder] = 1; ids.push(p.id); } });
+  for (let i = 0; ids.length && ids.length < n; i++) ids.push(ids[i]); return ids;
+}
+/* 小さい写真を先に出し、大きい写真が来たら差し替える */
+function setPic(im, id) {
+  if (!id || im.dataset.now === id) return; im.dataset.now = id; const s = (D.pics || {})[id] || (savedPics || {})[id] || THUMB[id]; if (s) { im.src = s; im.classList.add('show'); }
+  big(id + '@' + (VW < 700 ? 1000 : 1200), true).then(b => { if (im.dataset.now === id) { im.src = b; im.classList.add('show'); } }).catch(() => { delete im.dataset.now; });
+}
+let savedPics = null;
+function fillIntro(d) { if (!d) return; savedPics = d.pics || savedPics; const ids = pageIds('入口', 3, d); qa('#strip img').forEach((im, i) => setPic(im, ids[i])); }
+const showPics = id => qa('[data-p]', $('p-' + id)).forEach(im => setPic(im, im.dataset.p));
 async function getThumbs() { if (demo) { THUMB = demo.thumbs; return; } try { const j = await (await fetch(API + '?thumbs=1')).json(); if (j.thumbs) THUMB = j.thumbs; } catch (e) { } }
 const memo = new Map(), queue = []; let busy = 0;
 function big(id, soon) {
@@ -452,8 +472,8 @@ function big(id, soon) {
 }
 function pump() { while (busy < 3 && queue.length) { const q = queue.shift(); busy++; fetchBig(q.id).then(q.res, q.rej).finally(() => { busy--; pump(); }); } }
 async function fetchBig(id) {
-  if (demo) return demo.big(id);
-  const url = API + '?img=' + encodeURIComponent(id) + '&w=1000'; let c = null, r = null;
+  const [fid, w = '1000'] = id.split('@'); if (demo) return demo.big(fid);
+  const url = API + '?img=' + encodeURIComponent(fid) + '&w=' + w; let c = null, r = null;
   try { c = await caches.open('around-photos'); r = await c.match(url); } catch (e) { }
   if (!r) { const f = await fetch(url), t = await f.text(); if (JSON.parse(t).error) throw 0; try { await c.put(url, new Response(t)); } catch (e) { } return JSON.parse(t).d; }
   return (await r.json()).d;
@@ -770,23 +790,22 @@ const talk = t => `<div class="talk pp"><div class="nm">${esc(t.who)}</div><div 
 
 /* ===== ページ ===== */
 const deco = (a, css, w, bg) => `<div class="deco" style="width:${w || 70}px;${css}"><img src="${bg ? inv(a, bg) : ART[a]}" alt="" class="m-sway" style="transform-origin:50% 100%;animation-delay:${-Math.random() * 6}s"></div>`;
-/* 入口と見出しの写真は、すぐ出るようにGitHubの photo-（名前）.webp を使う（場所の写真は、今までどおりGoogleドライブから） */
-const NODA = 'Photo: Asuto Noda', pic = n => `photo-${n}.webp`;
+const ph = id => id ? `<img data-p="${esc(id)}" alt="">` : '';
 const stars = a => a.map(([l, t, z], i) => `<img class="st" src="${ART.star}" alt="" style="left:${l}%;top:${t}%;width:${z}px;height:${z}px;animation-delay:${-i * 1.7}s">`).join('');
-/* 野田さんの写真は、暗くしたり、ほかの写真を重ねたりせず、そのまま出してクレジットを入れる */
-const one = w => `<figure class="one"><img src="${pic(w)}" alt="around gate（門）" loading="lazy"><figcaption>${NODA}</figcaption></figure>`;
-const duo = (w, s) => `<div class="duo"><img class="w" src="${pic(w)}" alt="" loading="lazy"><div class="s"><img src="${pic(s)}" alt="" loading="lazy"></div>`;
+/* 門の写真は「門」の場所のフォルダの新しいもの（k：新しいほうから何番目か）。野田さんの写真なので、暗くしたり、切り抜いたり、重ねたりせず、クレジットを入れる */
+const one = k => { const p = PL.find(p => /門/.test(p.name) && p.dated.length); if (!p) return ''; const x = p.dated[Math.max(0, p.dated.length - 1 - k)]; return `<figure class="one">${ph(x.id)}<figcaption>${esc(p.credit)}</figcaption></figure>`; };
+const duo = (w, s) => `<div class="duo"><div class="w">${ph(w)}</div><div class="s">${ph(s)}</div>`;
 function buildPages() {
   const clg = (h, p, w, s) => `<div class="clg"><div class="in"><h1>${h}</h1>${duo(w, s)}${stars([[-2, -4, 15], [3, 5, 11], [1, 12, 13], [84, 104, 14], [91, 99, 11], [96, 107, 13]])}</div>${p ? `<p class="ld">${p}</p>` : ''}</div></div>`;
   const words = T('入口').map(t => `<span>${esc(t.body.replace(/\n/g, ''))}</span><span>around ryusenji field</span>`).join(''), mq = words ? `<div class="mq" aria-hidden="true"><div>${words.repeat(8)}</div></div>` : '';
   // aroundとは：木の上から、草、土の中へ、下へもぐっていく
   const L = [['#d9dbc6', '高い木', deco('tree', 'right:4%;top:22px', 92), '#26332a'], ['#96a480', '低い木', deco('rosemary', 'right:6%;top:20px', 74, '#96a480'), '#1a251c'], ['#6e7232', '草と花', deco('mukuge', 'right:5%;top:20px', 80, '#6e7232'), '#fdfcf7'], ['#34702f', '土', deco('dango', 'right:6%;top:26px', 74, '#34702f'), '#fdfcf7'], ['#24402b', '根ときのこ', deco('kinoko', 'right:6%;top:24px', 70, '#24402b'), '#fdfcf7']];
-  const rows = T('aroundとは'), per = Math.max(1, Math.ceil(rows.length / 5)), two = t => /門|gate/.test(t.head) ? one('mon') : /食べられる森/.test(t.head) ? duo('rosemary', 'biwa') + '</div>' : '';
-  $('aboutBody').innerHTML = clg('aroundとは', '高い木の上から土の中まで、下へもぐりながら見てください。', 'niwa', 'mukuge') + mq
+  const rows = T('aroundとは'), per = Math.max(1, Math.ceil(rows.length / 5)), A = pageIds('aroundとは', 4), two = t => /門|gate/.test(t.head) ? one(1) : /食べられる森/.test(t.head) ? duo(A[2], A[3]) + '</div>' : '';
+  $('aboutBody').innerHTML = clg('aroundとは', '高い木の上から土の中まで、下へもぐりながら見てください。', A[0], A[1]) + mq
     + L.map((l, i) => { const rs = rows.slice(i * per, i === 4 ? undefined : (i + 1) * per); return `<div class="band" style="background:${l[0]};color:${l[3]}">${l[2]}<div class="c"><span class="lay">${l[1]}</span><div style="height:56px"></div>${rs.map(t => two(t) + talk(t)).join('')}${i === 4 ? `<div class="acts"><button class="btn" data-go="twelve">12のことを見る</button></div><div class="credits">${(D.credits || []).map(c => `<p>${esc(/^気象/.test(c.k) ? c.v : c.k.replace(/^[A-Z]\d+\s*/, '') + '：' + c.v)}</p>`).join('')}<p>季節（七十二候）と日の出・日の入りは計算による目安です。</p></div>` : ''}</div></div>`; }).join('');
   // とりくみ：色のタイルと写真のタイルを交互に
-  const icon = h => /spoon|料理/i.test(h) ? 'bowl' : /coffee|コーヒー/i.test(h) ? 'cup' : /open/i.test(h) ? 'open' : /party|pleasure/i.test(h) ? 'party' : 'sprout', tone = ['#d9c05c', '#bbc4c3', '#d9dbc6', '#fdeaa8'], shot = ['niwa', 'konara', 'rosemary', 'biwa'];
-  $('toriBody').innerHTML = clg('とりくみ', '', 'mukuge', 'biwa') + mq + `<div class="tcards">${T('とりくみ').map((t, i) => { const k = (i >> 1) % 4, p = i % 2; return `<div class="tc ${p ? 'ph' : ''}" style="${p ? `background-image:linear-gradient(rgba(25,40,27,.52),rgba(25,40,27,.52)),url(${pic(shot[k])})` : 'background-color:' + tone[k]}"><img src="${p ? inv(icon(t.head)) : ART[icon(t.head)]}" alt=""><b>${esc(t.head)}</b><p>${br(t.body)}</p></div>`; }).join('')}</div>`;
+  const icon = h => /spoon|料理/i.test(h) ? 'bowl' : /coffee|コーヒー/i.test(h) ? 'cup' : /open/i.test(h) ? 'open' : /party|pleasure/i.test(h) ? 'party' : 'sprout', tone = ['#d9c05c', '#bbc4c3', '#d9dbc6', '#fdeaa8'], nT = T('とりくみ').length >> 1, B = pageIds('とりくみ', 2 + Math.max(1, nT));
+  $('toriBody').innerHTML = clg('とりくみ', '', B[0], B[1]) + mq + `<div class="tcards">${T('とりくみ').map((t, i) => { const k = (i >> 1) % 4, p = i % 2; return `<div class="tc ${p ? 'ph' : ''}" style="${p ? '' : 'background-color:' + tone[k]}">${p ? ph(B[2 + (i >> 1)]).replace('<img ', '<img class="bgi" ') : ''}<img src="${p ? inv(icon(t.head)) : ART[icon(t.head)]}" alt=""><b>${esc(t.head)}</b><p>${br(t.body)}</p></div>`; }).join('')}</div>`;
   // 12のこと
   const inner = (T('12のこと').find(r => /真ん中/.test(r.head)) || {}).body, three = inner ? inner.split(/[／\/\n]/) : ['土をいたわる', '人をいたわる', '分かち合う'], foot = (T('12のこと').find(r => /下/.test(r.head)) || {}).body || 'めぐる庭の、12のこと';
   $('twelveBody').innerHTML = `<div class="band" style="padding:calc(100px + var(--st)) 5px 84px;text-align:center"><div class="c"><h1 style="color:var(--g);font-size:clamp(28px,8vw,50px)">${esc(foot)}</h1><p class="ld">気になる絵を押してください。</p><div id="wheel"></div></div></div>${mq}<div class="band" style="background:var(--sagel);text-align:center"><div class="c"><p class="ld" style="margin:0 0 26px">12のことの、まんなかにあるもの</p><div class="three pp">${three.slice(0, 3).map((t, i) => `<div style="${['left:67px;top:0;background:#a9b592', 'left:0;top:110px;background:#fdeaa8', 'right:0;top:110px;background:#bbc4c3'][i]}">${esc(t)}</div>`).join('')}</div></div></div>`;
@@ -794,11 +813,11 @@ function buildPages() {
   qa('button', w).forEach(b => b.onclick = e => openStory(+b.dataset.k, e)); let h = 0; const mid = w.querySelector('.mid'), hi = () => { qa('button', w).forEach((b, i) => b.classList.toggle('hi', i === h)); mid.innerHTML = cutName(storyOf(h).name); h = (h + 1) % 12; }; hi(); clearInterval(buildPages.t); buildPages.t = setInterval(() => { if ($('p-twelve').classList.contains('open')) hi(); }, 3200);
   cancelAnimationFrame(buildPages.w); if (!reduced) { let last = 0, ang = 0; const turn = t => { buildPages.w = requestAnimationFrame(turn); const dt = Math.min(60, t - last); last = t; if (!$('p-twelve').classList.contains('open') || $('story').classList.contains('open')) return; ang = (ang + dt * .0075) % 360; w.style.setProperty('--r', ang.toFixed(2) + 'deg'); }; buildPages.w = requestAnimationFrame(turn); }   // 1周48秒
   // 現地のイントロ
-  $('standBody').innerHTML = `<div class="clg stand"><div class="in">${one('mon-yoru')}<h1>いま、<br>aroundにいます</h1></div></div><div class="band" style="padding-top:0"><div class="c">${T('現地のイントロ').map(t => talk(t)).join('')}<div class="acts"><button class="btn k" data-back>庭をあるく</button><button class="btn" data-go="cam">庭で見る</button><button class="btn" data-go="about">aroundとは</button></div></div></div>`;
+  $('standBody').innerHTML = `<div class="clg stand"><div class="in">${one(0)}<h1>いま、<br>aroundにいます</h1></div></div><div class="band" style="padding-top:0"><div class="c">${T('現地のイントロ').map(t => talk(t)).join('')}<div class="acts"><button class="btn k" data-back>庭をあるく</button><button class="btn" data-go="cam">庭で見る</button><button class="btn" data-go="about">aroundとは</button></div></div></div>`;
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { rootMargin: '0px 0px -8% 0px' }); qa('.page .pp').forEach(e => io.observe(e));
 }
 const cutName = n => { const i = n.indexOf('、'); return i > 0 ? esc(n.slice(0, i + 1)) + '<br>' + esc(n.slice(i + 1)) : esc(n); };
-function openPage(id) { closeSheet(); undig(true); setLive(false); qa('.page').forEach(p => p.classList.toggle('open', p.id === 'p-' + id)); $('p-' + id).scrollTop = 0; }
+function openPage(id) { closeSheet(); undig(true); setLive(false); qa('.page').forEach(p => p.classList.toggle('open', p.id === 'p-' + id)); $('p-' + id).scrollTop = 0; showPics(id); }
 function closePages() { qa('.page').forEach(p => p.classList.remove('open')); setLive(true); }
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) return g.dataset.go === 'cam' ? openCam() : openPage(g.dataset.go); if (e.target.closest('[data-back]')) closePages(); });
 addEventListener('keydown', e => { if (e.key !== 'Escape') return; if ($('story').classList.contains('open')) closeStory(); else if (document.querySelector('.sheet.open,#koyomi.open')) closeSheet(); else if (document.querySelector('.page.open')) closePages(); else if (!$('cam').classList.contains('hidden')) closeCam(); });
@@ -921,10 +940,10 @@ $('pickYes').onclick = () => { if (!pickP) return; const m = gridToM(pickP.x - O
 
 /* ===== はじめる ===== */
 (async function () {
-  measure(); buildIntro(); setSky(); setInterval(setSky, 6e4); requestAnimationFrame(frame); const t0 = performance.now(), old = savedData();
+  measure(); buildIntro(); setSky(); setInterval(setSky, 6e4); requestAnimationFrame(frame); const t0 = performance.now(), old = savedData(); fillIntro(old);
   const net = getData().catch(() => null), m = $('map'), pic = m.complete ? 0 : new Promise(r => m.onload = m.onerror = r);
   let d = await Promise.race([net, wait(old ? 2500 : 15000)]), late = !d;
-  D = d || old || SPARE; const na = s => String(s ?? '').replace(/(村瀬|西山)さん/g, '$1'); D.texts = (D.texts || []).map(t => ({ ...t, who: na(t.who), head: na(t.head), body: na(t.body) })); D.photos = (D.photos || []).map(p => ({ ...p, word: na(p.word) })); D.koyomi = (D.koyomi || []).map(k => ({ ...k, t: na(k.t) })); if (late && !old) toast('写真をよみこめませんでした。時間をおいて、開き直してください。', 9000);
+  D = d || old || SPARE; fillIntro(D); const na = s => String(s ?? '').replace(/(村瀬|西山)さん/g, '$1'); D.texts = (D.texts || []).map(t => ({ ...t, who: na(t.who), head: na(t.head), body: na(t.body) })); D.photos = (D.photos || []).map(p => ({ ...p, word: na(p.word) })); D.koyomi = (D.koyomi || []).map(k => ({ ...k, t: na(k.t) })); if (late && !old) toast('写真をよみこめませんでした。時間をおいて、開き直してください。', 9000);
   buildPlaces(); buildMap(); buildPages(); const w = T('入口').map(t => br(t.body)); if (w.length) $('words').innerHTML = w[Math.floor(Math.random() * w.length)].replace('、', '、<br>');
   const mc = (D.credits || []).find(c => /航空写真|地図/.test(c.k)); if (mc) $('mapCredit').textContent = mc.v;
   await pic; ready = true; $('enterBtn').onclick = enter; setTimeout(enter, Math.max(300, 3200 - (performance.now() - t0))); getThumbs();
